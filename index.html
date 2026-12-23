@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173f36">
+  <meta name="theme-color" content="#10372f">
   <meta name="description" content="Trace，一套以作品实验为主线，连接知识、Connection、行动与长期成长的产品创造系统。">
   <title>Trace · 产品创造与成长系统</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="application-name" content="Trace">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -120,8 +123,13 @@
       <div class="brand-block">
         <button class="brand-lockup" data-view="overview" aria-label="回到总览">
           <span class="brand-mark" aria-hidden="true">
-            <span class="orbit"></span>
-            <span class="orbit-dot"></span>
+            <svg class="brand-symbol" viewBox="0 0 64 64">
+              <rect width="64" height="64" rx="15" fill="#10372f"/>
+              <path d="M10 48.5C20 47.5 31 40 40.5 26.8C38.5 36.8 32.8 45.3 25.7 49.6C20 53 14.2 53.2 10 48.5Z" fill="#d7e77c"/>
+              <path d="M13.8 49.5C20.5 48.1 27 44.6 32.2 39.1" fill="none" stroke="#a7d6cd" stroke-width="1.35" stroke-linecap="round" opacity=".9"/>
+              <circle cx="9.6" cy="50.7" r="2.15" fill="#df6545"/>
+              <path class="brand-north-star" d="M45.5 5.2L48.2 15.8L58.8 18.5L48.2 21.2L45.5 31.8L42.8 21.2L32.2 18.5L42.8 15.8Z" fill="#fff7dc"/>
+            </svg>
           </span>
           <span class="brand-type">
             <strong>Trace</strong>
