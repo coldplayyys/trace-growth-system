@@ -15,7 +15,7 @@ Trace 是一套本地优先的个人成长工作台，把行动、阅读、复�
 - **Connection**：用同心网络整理核心层、资源层、潜力层和边缘层关系，记录彼此需求与可提供的价值
 - **个人档案**：维护长期方向、成长证据、职业路径和成长原则
 - **本地数据**：导出、导入 JSON；局域网内的手机和电脑可共享同一份数据
-- **应用图标**：以“循迹向星”为概念，支持浏览器图标、PWA 与 Apple Touch Icon
+- **应用图标**：以“积分向星”为概念，把 Δx、Σ、∫ 融入通往北极星的航迹
 
 ## 技术栈
 
@@ -90,6 +90,7 @@ python server.py --host 127.0.0.1 --port 8792
 ├── icon-192.png / icon-512.png
 ├── icon-maskable-512.png
 ├── apple-touch-icon.png
+├── tools/generate_icons.py  # 从积分向星几何重新生成 PNG 图标
 ├── start-trace.ps1          # Windows 启动脚本
 ├── stop-trace.ps1           # Windows 停止脚本
 ├── trace-watchdog.ps1       # 端口保活脚本
