@@ -9,14 +9,23 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 
 ROOT = Path(__file__).resolve().parent.parent
-FOREST = (16, 55, 47, 255)
-LIME = (215, 231, 124, 255)
-CORAL = (223, 101, 69, 255)
-IVORY = (255, 247, 220, 255)
+WAKE_START = (61, 139, 255)
+WAKE_MID = (102, 199, 255)
+WAKE_END = (185, 233, 255)
+SPARK_START = (255, 159, 115, 255)
+STARLIGHT = (248, 251, 255, 255)
+
+
+def wake_color(fraction: float) -> tuple[int, int, int]:
+    if fraction <= 0.52:
+        ratio = fraction / 0.52
+        return tuple(round(WAKE_START[index] + (WAKE_MID[index] - WAKE_START[index]) * ratio) for index in range(3))
+    ratio = (fraction - 0.52) / 0.48
+    return tuple(round(WAKE_MID[index] + (WAKE_END[index] - WAKE_MID[index]) * ratio) for index in range(3))
 
 
 def cubic(p0, p1, p2, p3, steps=72):
@@ -54,14 +63,17 @@ def curve_segment(points, distances, start_fraction, end_fraction, steps=80):
 def build_icon(size: int, full_bleed: bool = False, inset: float = 0.0) -> Image.Image:
     sample = max(4, 1024 // size)
     canvas_size = size * sample
-    image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image, "RGBA")
-
+    radial = Image.radial_gradient("L").resize((canvas_size, canvas_size), Image.Resampling.BICUBIC)
+    space = ImageOps.colorize(radial, black="#06152b", white="#173f6a", mid="#0a2242").convert("RGBA")
     if full_bleed:
-        draw.rectangle((0, 0, canvas_size, canvas_size), fill=FOREST)
+        image = space.copy()
     else:
         radius = round(canvas_size * 15 / 64)
-        draw.rounded_rectangle((0, 0, canvas_size - 1, canvas_size - 1), radius=radius, fill=FOREST)
+        mask = Image.new("L", (canvas_size, canvas_size), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, canvas_size - 1, canvas_size - 1), radius=radius, fill=255)
+        image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+        image.paste(space, (0, 0), mask)
+    draw = ImageDraw.Draw(image, "RGBA")
 
     art_scale = canvas_size * (1 - inset * 2) / 64
     offset = canvas_size * inset
@@ -71,6 +83,14 @@ def build_icon(size: int, full_bleed: bool = False, inset: float = 0.0) -> Image
 
     def scaled(points):
         return [point(x, y) for x, y in points]
+
+    for sx, sy, sr, color in (
+        (15, 17, 0.8, (64, 105, 148, 255)),
+        (52, 48, 0.65, (38, 74, 112, 255)),
+    ):
+        cx, cy = point(sx, sy)
+        radius = sr * art_scale
+        draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=color)
 
     curve = (
         cubic((12, 50.5), (20, 50.5), (22.5, 42), (31, 38.5))
@@ -84,16 +104,21 @@ def build_icon(size: int, full_bleed: bool = False, inset: float = 0.0) -> Image
     cap_radius = 2.25 * art_scale
     for start_fraction, end_fraction in ((0.0, 0.10), (0.25, 0.45), (0.60, 1.0)):
         segment = scaled(curve_segment(curve, distances, start_fraction, end_fraction))
-        draw.line(segment, fill=LIME, width=stroke_width, joint="curve")
-        for cap in (segment[0], segment[-1]):
+        for index in range(len(segment) - 1):
+            fraction = start_fraction + (end_fraction - start_fraction) * ((index + 0.5) / (len(segment) - 1))
+            draw.line((segment[index], segment[index + 1]), fill=wake_color(fraction) + (255,), width=stroke_width)
+        for cap, fraction in ((segment[0], start_fraction), (segment[-1], end_fraction)):
             cx, cy = cap
-            draw.ellipse((cx - cap_radius, cy - cap_radius, cx + cap_radius, cy + cap_radius), fill=LIME)
+            draw.ellipse(
+                (cx - cap_radius, cy - cap_radius, cx + cap_radius, cy + cap_radius),
+                fill=wake_color(fraction) + (255,),
+            )
 
     dot_x, dot_y = point(9.4, 51.2)
     dot_radius = 2.2 * art_scale
     draw.ellipse(
         (dot_x - dot_radius, dot_y - dot_radius, dot_x + dot_radius, dot_y + dot_radius),
-        fill=CORAL,
+        fill=SPARK_START,
     )
 
     star = [
@@ -106,7 +131,7 @@ def build_icon(size: int, full_bleed: bool = False, inset: float = 0.0) -> Image
         (32.2, 18.5),
         (42.8, 15.8),
     ]
-    draw.polygon(scaled(star), fill=IVORY)
+    draw.polygon(scaled(star), fill=STARLIGHT)
 
     return image.resize((size, size), Image.Resampling.LANCZOS)
 
