@@ -1,0 +1,10 @@
+data.json
+data.json.tmp
+backups/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
