@@ -41,8 +41,6 @@ Source: "{#RepoRoot}\icon-192.png"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\icon-512.png"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\icon-maskable-512.png"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\trace.ico"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#RepoRoot}\packaging\trace-launcher.bat"; DestDir: "{app}"; DestName: "Start Trace.bat"; Flags: ignoreversion
-Source: "{#RepoRoot}\packaging\trace-stop-launcher.bat"; DestDir: "{app}"; DestName: "Stop Trace.bat"; Flags: ignoreversion
 Source: "{#RepoRoot}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\start-trace.ps1"; DestDir: "{app}"; Flags: ignoreversion
@@ -52,13 +50,13 @@ Source: "{#RepoRoot}\install-trace-task.ps1"; DestDir: "{app}"; Flags: ignorever
 Source: "{#RepoRoot}\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Trace"; Filename: "{app}\Start Trace.bat"; WorkingDir: "{app}"; IconFilename: "{app}\trace.ico"; Comment: "Start the local Trace server"
-Name: "{autodesktop}\Trace"; Filename: "{app}\Start Trace.bat"; WorkingDir: "{app}"; IconFilename: "{app}\trace.ico"; Comment: "Start the local Trace server"; Tasks: desktopicon
-Name: "{autoprograms}\Trace (Stop Local Server)"; Filename: "{app}\Stop Trace.bat"; WorkingDir: "{app}"; IconFilename: "{app}\trace.ico"; Comment: "Stop the local Trace server"
+Name: "{autoprograms}\Trace"; Filename: "{{sys}}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\start-trace.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\trace.ico"; Comment: "Start the local Trace server"
+Name: "{autodesktop}\Trace"; Filename: "{{sys}}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\start-trace.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\trace.ico"; Comment: "Start the local Trace server"; Tasks: desktopicon
+Name: "{autoprograms}\Trace (Stop Local Server)"; Filename: "{{sys}}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\stop-trace.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\trace.ico"; Comment: "Stop the local Trace server"
 
 [Run]
 Filename: "powershell.exe"; \
-  Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\start-trace.ps1"""; \
+  Parameters: "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\start-trace.ps1"""; \
   WorkingDir: "{app}"; Description: "{cm:LaunchProgram,Trace}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
