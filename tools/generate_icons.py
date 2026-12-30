@@ -143,6 +143,13 @@ def main() -> None:
         "apple-touch-icon.png": build_icon(180, full_bleed=True, inset=0.04),
         "icon-maskable-512.png": build_icon(512, full_bleed=True, inset=0.12),
     }
+    Path(ROOT / "trace.ico").unlink(missing_ok=True)
+    ico_sizes = (16, 24, 32, 48, 64, 128, 256)
+    build_icon(256).save(
+        ROOT / "trace.ico",
+        format="ICO",
+        sizes=[(size, size) for size in ico_sizes],
+    )
     for name, image in icons.items():
         image.save(ROOT / name, optimize=True)
         print(f"Wrote {name} {image.size[0]}x{image.size[1]}")
