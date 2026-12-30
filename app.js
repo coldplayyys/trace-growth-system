@@ -7,10 +7,8 @@
   const VIEW_META = {
     overview: { kicker: "OVERVIEW / 01", title: "今日总览" },
     week: { kicker: "WEEK / 02", title: "本周计划" },
-    reading: { kicker: "KNOWLEDGE → JUDGEMENT → PRACTICE / 03", title: "知明行笃" },
-    career: { kicker: "TRUTH → BOUNDARY → PRODUCT / 04", title: "求是创新" },
-    people: { kicker: "CONNECTION NETWORK / 05", title: "Connection" },
-    profile: { kicker: "PERSONAL ARCHIVE / 06", title: "个人档案" }
+    people: { kicker: "CONNECTION NETWORK / 03", title: "Connection" },
+    profile: { kicker: "PERSONAL ARCHIVE / 04", title: "个人档案" }
   };
 
   const PROJECT_META = {
@@ -137,29 +135,6 @@
     people: "life"
   };
 
-  const STAGE_META = {
-    saved: { label: "已收藏", color: "#52625c", bg: "rgba(82, 98, 92, .1)", fill: "#8d9994" },
-    applied: { label: "已投递", color: "#406b7e", bg: "rgba(64, 107, 126, .1)", fill: "#7eaabd" },
-    interview: { label: "面试中", color: "#a94c34", bg: "rgba(169, 76, 52, .1)", fill: "#df6545" },
-    offer: { label: "Offer", color: "#4e651f", bg: "rgba(188, 203, 85, .22)", fill: "#bccb55" },
-    closed: { label: "已结束", color: "#72665d", bg: "rgba(114, 102, 93, .12)", fill: "#a89a8e" }
-  };
-
-  const BOOK_STATUS = {
-    reading: "在读",
-    finished: "读完",
-    queued: "待读"
-  };
-
-  const BOOK_COLORS = {
-    forest: { label: "深林", color: "#173f36", text: "#f4f0e6" },
-    coral: { label: "朱砂", color: "#c9573b", text: "#fff6ed" },
-    lime: { label: "嫩芽", color: "#d7e77c", text: "#19221f" },
-    blue: { label: "雾蓝", color: "#6f9bab", text: "#f6fbfc" },
-    plum: { label: "梅子", color: "#725a79", text: "#fff7ff" },
-    ink: { label: "墨黑", color: "#252b29", text: "#f5f2ea" }
-  };
-
   const CONTACT_COLORS = [
     { color: "#d7e77c", text: "#173f36" },
     { color: "#a7d6cd", text: "#173f36" },
@@ -202,16 +177,6 @@
     { value: "environment", label: "环境" },
     { value: "output", label: "作品" }
   ];
-
-  const EXPERIMENT_STAGE_META = {
-    observe: { label: "观察", color: "#52625c", bg: "rgba(82, 98, 92, .1)" },
-    define: { label: "定义问题", color: "#406b7e", bg: "rgba(64, 107, 126, .1)" },
-    prototype: { label: "原型", color: "#8a7048", bg: "rgba(138, 112, 72, .1)" },
-    validate: { label: "用户验证", color: "#a94c34", bg: "rgba(169, 76, 52, .1)" },
-    output: { label: "作品输出", color: "#4e651f", bg: "rgba(188, 203, 85, .22)" }
-  };
-
-  const EXPERIMENT_FORMATS = ["用户研究", "产品原型", "研究报告", "咨询服务", "内容 / IP", "空间 / 商业企划", "其他"];
 
   const EVENT_TYPES = {
     event: "日程",
@@ -378,131 +343,11 @@
     });
   }
 
-  const NOTION_BOOKS_URL = "";
-
-  function buildDemoBooks() {
-    const seeds = [
-      ["清晰行动", ["行动", "习惯"], "finished", "question-sustainable-growth"],
-      ["系统思考练习", ["系统", "思考"], "finished", "question-learning-system"],
-      ["用户研究入门", ["用户研究", "产品"], "reading", "question-user-insight"],
-      ["产品判断", ["产品", "决策"], "reading", "question-user-insight"],
-      ["长期成长手册", ["成长", "复盘"], "finished", "question-learning-system"],
-      ["健康生活节律", ["健康", "生活"], "queued", "question-sustainable-growth"],
-      ["关系与沟通", ["关系", "沟通"], "finished", "question-feedback-loop"],
-      ["如何提出问题", ["研究", "问题"], "queued", "question-feedback-loop"]
-    ];
-    const colors = Object.keys(BOOK_COLORS);
-    return seeds.map((seed, index) => {
-      const [title, tags, status, questionId] = seed;
-      const finished = status === "finished";
-      return {
-        id: "demo-book-" + String(index + 1).padStart(2, "0"),
-        title,
-        author: "示例作者",
-        status,
-        progress: finished ? 100 : (status === "reading" ? 35 : 0),
-        pages: finished ? 240 : (status === "reading" ? 260 : null),
-        currentPage: finished ? 240 : (status === "reading" ? 91 : null),
-        tags,
-        color: colors[index % colors.length],
-        quote: index === 0 ? "把下一步做得足够清楚。" : "",
-        note: "开源版内置演示书籍，可在书架中继续添加或编辑。",
-        startedAt: "",
-        questionId,
-        source: "demo",
-        sourceUrl: ""
-      };
-    });
-  }
-
-  const KNOWLEDGE_STATUS = {
-    exploring: { label: "探索中", color: "#8d6a3d", bg: "rgba(178, 143, 83, .14)" },
-    judging: { label: "形成判断", color: "#41677a", bg: "rgba(126, 170, 189, .16)" },
-    actioning: { label: "行动中", color: "#9c4a33", bg: "rgba(223, 101, 69, .12)" },
-    verified: { label: "已验证", color: "#315d4f", bg: "rgba(215, 231, 124, .24)" }
-  };
-
-  function buildKnowledgeQuestions() {
-    return [
-      {
-        id: "question-user-insight",
-        title: "如何把用户洞察转成产品判断？",
-        shortTitle: "用户洞察",
-        status: "judging",
-        deadline: "",
-        judgment: "先理解真实任务与使用情境，再判断哪些问题值得被产品化。",
-        nextAction: "选择一个真实用户问题，完成一次访谈与问题归纳。",
-        insights: [
-          { id: "demo-insight-1", text: "用户说出的诉求，不一定等于真正需要解决的问题。", confidence: "working" },
-          { id: "demo-insight-2", text: "产品判断需要同时考虑用户价值、成本与可持续性。", confidence: "hypothesis" }
-        ],
-        evidence: [
-          { id: "demo-evidence-1", type: "project", title: "用户研究实验", subtitle: "从访谈记录到问题定义", targetType: "profile", targetId: "" }
-        ],
-        outcome: ""
-      },
-      {
-        id: "question-learning-system",
-        title: "怎样建立可持续的阅读与写作系统？",
-        shortTitle: "学习系统",
-        status: "actioning",
-        deadline: "",
-        judgment: "输入、整理、输出和反馈需要形成闭环，而不是只积累书单。",
-        nextAction: "为一本正在阅读的书写下一段可复用的方法。",
-        insights: [
-          { id: "demo-insight-3", text: "能被重新表达的知识，才真正进入自己的判断系统。", confidence: "working" }
-        ],
-        evidence: [
-          { id: "demo-evidence-2", type: "project", title: "阅读输出实验", subtitle: "每周形成一篇短笔记", targetType: "reading", targetId: "" }
-        ],
-        outcome: ""
-      },
-      {
-        id: "question-sustainable-growth",
-        title: "如何保持健康、稳定的生活节奏？",
-        shortTitle: "生活节律",
-        status: "exploring",
-        deadline: "",
-        judgment: "稳定节奏来自可恢复的身体状态、清晰边界和可重复的小行动。",
-        nextAction: "记录一周睡眠与精力变化，找到一个最小改善动作。",
-        insights: [
-          { id: "demo-insight-4", text: "连续性比短期强度更重要。", confidence: "working" }
-        ],
-        evidence: [
-          { id: "demo-evidence-3", type: "project", title: "健康节律实验", subtitle: "连续记录睡眠与精力", targetType: "week", targetId: "" }
-        ],
-        outcome: ""
-      },
-      {
-        id: "question-feedback-loop",
-        title: "如何让作品获得真实用户反馈？",
-        shortTitle: "作品反馈",
-        status: "exploring",
-        deadline: "",
-        judgment: "作品价值需要进入真实使用场景，通过行为与反馈持续验证。",
-        nextAction: "邀请三位潜在使用者完成一次最小体验测试。",
-        insights: [
-          { id: "demo-insight-5", text: "有价值的反馈来自真实使用，而不是礼貌性的评价。", confidence: "hypothesis" }
-        ],
-        evidence: [
-          { id: "demo-evidence-4", type: "system", title: "本周计划", subtitle: "把验证动作放到时间线上", targetType: "week", targetId: "" }
-        ],
-        outcome: ""
-      }
-    ];
-  }
-
   let state;
   let activeView = getViewFromHash();
-  let taskFilter = "open";
-  let taskCompact = false;
-  let careerMode = "lab";
-  let bookFilter = "all";
-  let knowledgeFilter = "all";
   let contactFilter = "all";
   let contactQuery = "";
   let selectedDate = dateToISO(startOfDay(new Date()));
-  let calendarCursor = firstOfMonth(parseISO(selectedDate));
   let weekCursor = mondayOfWeek(new Date());
   let weeklyRecordSelected = "";
   let weeklyRecordsTrigger = null;
@@ -617,9 +462,7 @@
   function applyExternalLinks() {
     const links = {
       portfolio: state.links?.portfolio,
-      notion: state.links?.notion,
-      notionReading: state.links?.notionReading,
-      jobTracker: state.links?.jobTracker
+      notion: state.links?.notion
     };
     const setLink = (id, value, enabled = true) => {
       const node = document.getElementById(id);
@@ -632,9 +475,6 @@
     };
     setLink("portfolio-link", links.portfolio, true);
     setLink("notion-profile-link", links.notion, Boolean(links.notion));
-    setLink("reading-notion-link", links.notionReading, Boolean(links.notionReading));
-    setLink("job-tracker-profile-link", links.jobTracker, true);
-    setLink("job-tracker-link", links.jobTracker, true);
 
     const profileStatus = document.getElementById("notion-profile-status");
     if (profileStatus) {
@@ -643,17 +483,6 @@
         : "尚未设置外部资料链接。";
     }
 
-    const jobTrackerStatus = document.getElementById("job-tracker-status");
-    if (jobTrackerStatus) {
-      const lastSync = state.externalSync?.lastSyncedAt
-        ? new Date(state.externalSync.lastSyncedAt)
-        : null;
-      jobTrackerStatus.textContent = !links.jobTracker
-        ? "未设置"
-        : lastSync && !Number.isNaN(lastSync.getTime())
-          ? "已同步 · " + (lastSync.getMonth() + 1) + "." + String(lastSync.getDate()).padStart(2, "0")
-          : "已连接 · 源";
-    }
   }
 
   function clamp(value, min, max) {
@@ -668,68 +497,10 @@
     return Array.from(value.trim())[0] || "我";
   }
 
-  function buildDefaultExperiments() {
-    const today = new Date();
-    const iso = (offset) => dateToISO(addDays(today, offset));
-    return [
-      {
-        id: "experiment-user-interview",
-        title: "用户研究实验",
-        stage: "validate",
-        format: "用户研究",
-        problem: "目标用户在完成核心任务时，最大的阻碍是什么？",
-        targetUser: "正在使用同类产品的普通用户",
-        evidence: "3 次访谈与 1 份行为观察记录",
-        technologyBoundary: "小样本访谈能发现问题线索，但不能替代规模化验证。",
-        valueHypothesis: "更清楚的问题定义可以降低后续设计返工。",
-        nextAction: "邀请三位潜在使用者完成一次体验测试",
-        nextDate: iso(5),
-        outputLink: "",
-        questionId: "question-user-insight",
-        contactId: "demo-contact-02",
-        createdAt: new Date().toISOString()
-      },
-      {
-        id: "experiment-reading-output",
-        title: "阅读输出实验",
-        stage: "prototype",
-        format: "内容 / IP",
-        problem: "怎样让阅读真正改变判断，而不是停留在摘录？",
-        targetUser: "希望建立长期学习系统的个人",
-        evidence: "两篇主题笔记与一次同伴讨论",
-        technologyBoundary: "模板可以降低整理成本，但无法代替独立判断。",
-        valueHypothesis: "固定输出格式能提高知识复用率。",
-        nextAction: "把最近一篇笔记改写成可分享的短文",
-        nextDate: iso(9),
-        outputLink: "",
-        questionId: "question-learning-system",
-        contactId: "",
-        createdAt: new Date().toISOString()
-      },
-      {
-        id: "experiment-health-rhythm",
-        title: "健康节律实验",
-        stage: "observe",
-        format: "研究报告",
-        problem: "哪些日常信号最能预测第二天的精力状态？",
-        targetUser: "希望稳定作息与精力的个人",
-        evidence: "一周睡眠、运动与精力自评记录",
-        technologyBoundary: "主观评分只能作为辅助信号，不能替代医学判断。",
-        valueHypothesis: "更早识别节律变化，可以减少无效消耗。",
-        nextAction: "连续记录七天并找出一个可调整的变量",
-        nextDate: iso(12),
-        outputLink: "",
-        questionId: "question-sustainable-growth",
-        contactId: "",
-        createdAt: new Date().toISOString()
-      }
-    ];
-  }
-
   function getViewFromHash() {
     const value = window.location.hash.replace(/^#\/?/, "");
     if (value === "tasks" || value === "calendar") return "week";
-    return VIEW_META[value] ? value : "overview";
+    return ["overview", "week", "people", "profile"].includes(value) ? value : "overview";
   }
 
   function buildDefaultState() {
@@ -744,9 +515,7 @@
       version: 12,
       links: {
         portfolio: "",
-        notion: "",
-        notionReading: "",
-        jobTracker: ""
+        notion: ""
       },
       profile: {
         name,
@@ -935,62 +704,6 @@
           linkId: ""
         }
       ],
-      books: buildDemoBooks(),
-      knowledge: {
-        activeQuestionId: "question-user-insight",
-        questions: buildKnowledgeQuestions()
-      },
-      applications: [
-        {
-          id: "demo-app-1",
-          company: "星河科技",
-          role: "用户研究",
-          stage: "interview",
-          appliedAt: iso(-8),
-          nextAction: "准备一份用户研究案例",
-          nextDate: iso(0),
-          salary: "示例范围",
-          contactId: "",
-          note: "用于演示面试中的机会记录。"
-        },
-        {
-          id: "demo-app-2",
-          company: "青禾工作室",
-          role: "产品助理",
-          stage: "applied",
-          appliedAt: iso(-4),
-          nextAction: "跟进投递状态",
-          nextDate: iso(2),
-          salary: "示例范围",
-          contactId: "",
-          note: "用于演示已投递状态。"
-        },
-        {
-          id: "demo-app-3",
-          company: "远山数据",
-          role: "研究实习生",
-          stage: "saved",
-          appliedAt: iso(0),
-          nextAction: "拆解岗位要求并匹配自己的能力证据",
-          nextDate: iso(3),
-          salary: "示例范围",
-          contactId: "",
-          note: "用于演示待准备的机会。"
-        },
-        {
-          id: "demo-app-4",
-          company: "示例网络",
-          role: "产品体验",
-          stage: "closed",
-          appliedAt: iso(-30),
-          nextAction: "整理这次投递的复盘",
-          nextDate: "",
-          salary: "示例范围",
-          contactId: "",
-          note: "用于演示已结束记录。"
-        }
-      ],
-      experiments: buildDefaultExperiments(),
       reviews: [],
       contacts: buildDemoContacts(),
       momentum: [2, 4, 3, 5, 2, 4, 6].map((value, index) => ({
@@ -1043,24 +756,11 @@
       version: 12,
       links: {
         portfolio: raw.links?.portfolio || "",
-        notion: raw.links?.notion || "",
-        notionReading: raw.links?.notionReading || "",
-        jobTracker: raw.links?.jobTracker || ""
+        notion: raw.links?.notion || ""
       },
       profile,
-      knowledge: {
-        activeQuestionId: raw.knowledge?.activeQuestionId || defaults.knowledge.activeQuestionId,
-        questions: Array.isArray(raw.knowledge?.questions) && raw.knowledge.questions.length
-          ? raw.knowledge.questions
-          : defaults.knowledge.questions
-      },
       tasks,
       events: Array.isArray(raw.events) ? raw.events : [],
-      books: Array.isArray(raw.books) ? raw.books : [],
-      applications: Array.isArray(raw.applications) ? raw.applications : [],
-      experiments: Array.isArray(raw.experiments) && raw.experiments.length
-        ? raw.experiments
-        : defaults.experiments,
       reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
       contacts,
       momentum: Array.isArray(raw.momentum) ? raw.momentum : defaults.momentum
@@ -1200,21 +900,9 @@
 
   function linkLabel(linkedType, linkedId) {
     if (!linkedType || linkedType === "self" || !linkedId) return "";
-    if (linkedType === "reading") {
-      const book = state.books.find((item) => item.id === linkedId);
-      return book ? `《${book.title}》` : "阅读";
-    }
-    if (linkedType === "career") {
-      const app = state.applications.find((item) => item.id === linkedId);
-      return app ? `${app.company} · ${app.role}` : "求是创新";
-    }
     if (linkedType === "people") {
       const contact = state.contacts.find((item) => item.id === linkedId);
       return contact ? contact.name : "Connection";
-    }
-    if (linkedType === "experiment") {
-      const experiment = (state.experiments || []).find((item) => item.id === linkedId);
-      return experiment ? experiment.title : "作品实验";
     }
     return "";
   }
@@ -1246,11 +934,6 @@
     renderChrome();
     renderOverview();
     renderWeekPlanner();
-    renderTasks();
-    renderCalendar();
-    renderKnowledge();
-    renderReading();
-    renderCareer();
     renderPeople();
     renderProfile();
     if (document.getElementById("weekly-records-overlay")?.classList.contains("is-open")) {
@@ -1333,8 +1016,6 @@
     const doneTodayTasks = todayTasks.filter((task) => task.done);
     const overdueTasks = state.tasks.filter((task) => !task.done && task.due && task.due < today);
     const todayEvents = state.events.filter((event) => event.date === today);
-    const todayApplications = state.applications.filter((app) => app.nextDate === today);
-    const todayExperiments = (state.experiments || []).filter((experiment) => experiment.nextDate === today);
     const todayContacts = state.contacts.filter((contact) => contact.nextFollowUp === today);
 
     const flowItems = [
@@ -1362,22 +1043,6 @@
         time: event.start,
         title: event.title,
         subtitle: event.location || EVENT_TYPES[event.type] || "日程"
-      })),
-      ...todayApplications.map((app) => ({
-        id: app.id,
-        kind: "career",
-        editType: "application",
-        time: "",
-        title: `${app.company} · ${app.nextAction || "推进机会"}`,
-        subtitle: `${app.role} · ${STAGE_META[app.stage]?.label || "职业机会"}`
-      })),
-      ...todayExperiments.map((experiment) => ({
-        id: experiment.id,
-        kind: "experiment",
-        editType: "experiment",
-        time: "",
-        title: experiment.nextAction || experiment.title,
-        subtitle: `${experiment.title} · ${EXPERIMENT_STAGE_META[experiment.stage]?.label || "作品实验"}`
       })),
       ...todayContacts.map((contact) => ({
         id: contact.id,
@@ -1461,35 +1126,10 @@
       </div>
     `;
 
-    const nextApplication = [...state.applications]
-      .filter((app) => app.stage !== "closed")
-      .sort((a, b) => {
-        if (Boolean(a.nextDate) !== Boolean(b.nextDate)) return a.nextDate ? -1 : 1;
-        const dateCompare = String(a.nextDate || "9999").localeCompare(String(b.nextDate || "9999"));
-        if (dateCompare !== 0) return dateCompare;
-        const stagePriority = { interview: 0, offer: 1, applied: 2, saved: 3 };
-        return (stagePriority[a.stage] ?? 4) - (stagePriority[b.stage] ?? 4);
-      })[0];
-    const nextExperiment = [...(state.experiments || [])]
-      .sort((a, b) => String(a.nextDate || "9999").localeCompare(String(b.nextDate || "9999")))[0];
     const nextContact = [...state.contacts]
       .filter((contact) => contact.nextFollowUp)
       .sort((a, b) => String(a.nextFollowUp || "9999").localeCompare(String(b.nextFollowUp || "9999")))[0];
     const signals = [
-      nextExperiment && {
-        view: "career",
-        icon: "#i-spark",
-        label: "作品实验",
-        title: nextExperiment.title,
-        meta: `${nextExperiment.nextAction || "设计一次最小验证"} · ${nextExperiment.nextDate ? relativeDateLabel(nextExperiment.nextDate, false) : "未排期"}`
-      },
-      nextApplication && {
-        view: "career",
-        icon: "#i-briefcase",
-        label: "职业机会",
-        title: `${nextApplication.company} · ${nextApplication.role}`,
-        meta: `${nextApplication.nextAction || "等待下一步"} · ${relativeDateLabel(nextApplication.nextDate, false)}`
-      },
       nextContact && {
         view: "people",
         icon: "#i-people",
@@ -1579,30 +1219,6 @@
           subtitle: `${task.duration || 30} 分钟 · ${taskTrackLabel(task)}`,
           editType: "task",
           done: task.done
-        });
-      });
-    state.applications
-      .filter((app) => app.nextDate === iso)
-      .forEach((app) => {
-        items.push({
-          id: app.id,
-          type: "career",
-          title: app.nextAction || `${app.company} 下一步`,
-          time: "",
-          subtitle: `${app.company} · ${STAGE_META[app.stage]?.label || "机会"}`,
-          editType: "application"
-        });
-      });
-    (state.experiments || [])
-      .filter((experiment) => experiment.nextDate === iso)
-      .forEach((experiment) => {
-        items.push({
-          id: experiment.id,
-          type: "focus",
-          title: experiment.nextAction || experiment.title,
-          time: "",
-          subtitle: `${experiment.title} · ${EXPERIMENT_STAGE_META[experiment.stage]?.label || "作品实验"}`,
-          editType: "experiment"
         });
       });
     state.contacts
@@ -2291,743 +1907,6 @@
     }).join("");
   }
 
-  function taskSectionDefinitions() {
-    const today = dateToISO(new Date());
-    if (taskFilter === "today") {
-      return [
-        {
-          key: "today",
-          title: "今天的行动",
-          color: "#173f36",
-          tasks: tasksForDate(today).filter((task) => !task.done)
-        },
-        {
-          key: "done",
-          title: "今天已完成",
-          color: "#8b958f",
-          tasks: tasksForDate(today).filter((task) => task.done)
-        }
-      ];
-    }
-    if (taskFilter === "done") {
-      return [{
-        key: "done",
-        title: "已完成",
-        color: "#8b958f",
-        tasks: [...state.tasks]
-          .filter((task) => task.done)
-          .sort((a, b) => String(b.due || "").localeCompare(String(a.due || "")))
-      }];
-    }
-    if (taskFilter === "all") {
-      return [
-        {
-          key: "today",
-          title: "今天之前",
-          color: "#df6545",
-          tasks: [...state.tasks].filter((task) => !task.done && task.due && task.due <= today)
-            .sort((a, b) => String(a.due || "").localeCompare(String(b.due || "")))
-        },
-        {
-          key: "upcoming",
-          title: "接下来",
-          color: "#406b7e",
-          tasks: [...state.tasks].filter((task) => !task.done && (!task.due || task.due > today))
-            .sort((a, b) => String(a.due || "9999").localeCompare(String(b.due || "9999")))
-        },
-        {
-          key: "done",
-          title: "已完成",
-          color: "#8b958f",
-          tasks: state.tasks.filter((task) => task.done)
-        }
-      ];
-    }
-
-    const todayTasks = openTasksSorted().filter((task) => task.due && task.due <= today);
-    const weekTasks = openTasksSorted().filter((task) => task.due && task.due > today && dayDiff(new Date(), parseISO(task.due)) <= 7);
-    const laterTasks = openTasksSorted().filter((task) => !task.due || dayDiff(new Date(), parseISO(task.due)) > 7);
-    return [
-      { key: "today", title: "今天要做", color: "#173f36", tasks: todayTasks },
-      { key: "week", title: "未来七天", color: "#406b7e", tasks: weekTasks },
-      { key: "later", title: "更远一点", color: "#8a7048", tasks: laterTasks }
-    ];
-  }
-
-  function renderTasks() {
-    const open = state.tasks.filter((task) => !task.done);
-    const doneWeek = state.tasks.filter((task) => task.done && task.due && isWithinWeek(task.due));
-    const focusMinutes = open.reduce((sum, task) => sum + (Number(task.duration) || 0), 0);
-    const highPriority = open.filter((task) => task.priority === "high");
-    document.getElementById("task-metrics").innerHTML = [
-      { label: "OPEN ACTIONS / 进行中", value: open.length, suffix: "项" },
-      { label: "THIS WEEK / 本周完成", value: doneWeek.length, suffix: "项" },
-      { label: "EST. FOCUS / 预计专注", value: (focusMinutes / 60).toFixed(1), suffix: "小时" },
-      { label: "HIGH PRIORITY / 高优先级", value: highPriority.length, suffix: "项" }
-    ].map((metric) => `
-      <div class="metric-block">
-        <span>${metric.label}</span>
-        <strong>${metric.value}<small> ${metric.suffix}</small></strong>
-      </div>
-    `).join("");
-
-    document.querySelectorAll("#task-filters button").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.taskFilter === taskFilter);
-    });
-
-    const sections = taskSectionDefinitions();
-    const total = sections.reduce((sum, section) => sum + section.tasks.length, 0);
-    document.getElementById("task-filter-count").textContent = `${total} 项行动`;
-    const board = document.getElementById("task-board");
-    board.classList.toggle("is-compact", taskCompact);
-    board.innerHTML = sections.map((section) => {
-      const cards = section.tasks.length ? section.tasks.map(renderTaskCard).join("") : `
-        <div class="lane-empty">
-          这里暂时是空的<br>给这一段时间一个具体的动作
-        </div>
-      `;
-      return `
-        <section class="task-lane">
-          <div class="task-lane-head">
-            <div class="lane-title" style="--lane-color:${section.color}">
-              <i></i><h3>${escapeHTML(section.title)}</h3>
-            </div>
-            <span class="lane-count">${section.tasks.length}</span>
-          </div>
-          <div class="task-lane-body">
-            ${cards}
-          </div>
-        </section>
-      `;
-    }).join("");
-  }
-
-  function renderTaskCard(task) {
-    const project = projectOf(task);
-    const dueLabel = relativeDateLabel(task.due, true);
-    return `
-      <article class="task-card ${task.done ? "is-done" : ""}" data-task-edit="${escapeHTML(task.id)}">
-        <div class="task-card-top">
-          <span class="task-label" style="--task-color:${project.color}"><i></i>${project.label} / ${escapeHTML(topicOf(task))} · ${task.priority === "high" ? "HIGH" : task.priority === "low" ? "LOW" : "STEADY"}</span>
-          <button class="task-menu" data-task-edit="${escapeHTML(task.id)}" aria-label="编辑行动">
-            <svg><use href="#i-more"></use></svg>
-          </button>
-        </div>
-        <div class="task-card-row">
-          <button class="task-check ${task.done ? "is-done" : ""}" data-task-toggle="${escapeHTML(task.id)}" aria-label="${task.done ? "恢复" : "完成"}${escapeHTML(task.title)}">
-            <svg><use href="#i-check"></use></svg>
-          </button>
-          <strong>${escapeHTML(task.title)}</strong>
-        </div>
-        <div class="task-card-meta">
-          <span><svg><use href="#i-calendar"></use></svg>${escapeHTML(dueLabel)}</span>
-          <span><svg><use href="#i-clock"></use></svg>${Number(task.duration) || 30} min</span>
-          <span class="task-link-chip"><svg><use href="#i-link"></use></svg>${escapeHTML(taskTrackLabel(task))}</span>
-        </div>
-      </article>
-    `;
-  }
-
-  function calendarItemsForDate(iso) {
-    const items = [];
-    state.events.filter((event) => event.date === iso).forEach((event) => {
-      items.push({
-        id: event.id,
-        type: event.type || "event",
-        title: event.title,
-        time: event.start,
-        subtitle: event.location || EVENT_TYPES[event.type] || "日程",
-        editType: "event"
-      });
-    });
-    state.tasks.filter((task) => task.due === iso && !task.done).forEach((task) => {
-      items.push({
-        id: task.id,
-        type: "task",
-        title: task.title,
-        time: task.time,
-        subtitle: `${task.duration} 分钟 · ${projectOf(task).label} / ${topicOf(task)}`,
-        editType: "task"
-      });
-    });
-    state.applications.filter((app) => app.nextDate === iso).forEach((app) => {
-      items.push({
-        id: app.id,
-        type: "career",
-        title: `${app.company} · ${app.nextAction}`,
-        time: "",
-        subtitle: `${app.role} · ${STAGE_META[app.stage]?.label || "机会"}`,
-        editType: "application"
-      });
-    });
-    (state.experiments || []).filter((experiment) => experiment.nextDate === iso).forEach((experiment) => {
-      items.push({
-        id: experiment.id,
-        type: "focus",
-        title: experiment.nextAction || experiment.title,
-        time: "",
-        subtitle: `${experiment.title} · ${EXPERIMENT_STAGE_META[experiment.stage]?.label || "作品实验"}`,
-        editType: "experiment"
-      });
-    });
-    state.contacts.filter((contact) => contact.nextFollowUp === iso).forEach((contact) => {
-      items.push({
-        id: contact.id,
-        type: "people",
-        title: `联系 ${contact.name}`,
-        time: "",
-        subtitle: `${contact.company} · ${contact.relationship}`,
-        editType: "contact"
-      });
-    });
-    return items.sort((a, b) => String(a.time || "99:99").localeCompare(String(b.time || "99:99")));
-  }
-
-  function renderCalendar() {
-    const year = calendarCursor.getFullYear();
-    const month = calendarCursor.getMonth();
-    document.getElementById("calendar-title").textContent = `${year} 年 ${month + 1} 月`;
-    const first = new Date(year, month, 1);
-    const offset = (first.getDay() + 6) % 7;
-    const gridStart = addDays(first, -offset);
-    const today = dateToISO(new Date());
-    const days = [];
-
-    for (let index = 0; index < 42; index += 1) {
-      const date = addDays(gridStart, index);
-      const iso = dateToISO(date);
-      const items = calendarItemsForDate(iso);
-      const visibleItems = items.slice(0, 3);
-      days.push(`
-        <button class="calendar-day ${date.getMonth() !== month ? "is-outside" : ""} ${iso === today ? "is-today" : ""} ${iso === selectedDate ? "is-selected" : ""}"
-          data-calendar-date="${iso}" aria-label="${formatFullDate(date)}，${items.length} 项安排">
-          <span class="day-number">${date.getDate()}</span>
-          <span class="day-events">
-            ${visibleItems.map((item) => `
-              <span class="day-event ${escapeHTML(item.type)}"><i></i>${escapeHTML(item.title)}</span>
-            `).join("")}
-            ${items.length > visibleItems.length ? `<span class="more-day-events">+${items.length - visibleItems.length} 项</span>` : ""}
-          </span>
-        </button>
-      `);
-    }
-    document.getElementById("calendar-grid").innerHTML = days.join("");
-
-    const selected = parseISO(selectedDate) || new Date();
-    document.getElementById("selected-weekday").textContent = weekdayEnglish(selected);
-    document.getElementById("selected-day-number").textContent = String(selected.getDate()).padStart(2, "0");
-    document.getElementById("selected-date-label").textContent = formatFullDate(selected);
-    const agendaItems = calendarItemsForDate(selectedDate);
-    document.getElementById("selected-item-count").textContent = agendaItems.length;
-    document.getElementById("selected-day-agenda").innerHTML = agendaItems.length ? agendaItems.map((item) => `
-      <button type="button" class="agenda-entry line-${escapeHTML(item.type)}" data-open-edit="${escapeHTML(item.editType)}" data-edit-id="${escapeHTML(item.id)}">
-        <span class="agenda-entry-time">${escapeHTML(item.time || "全天")}</span>
-        <span class="agenda-entry-line"></span>
-        <div class="agenda-entry-copy">
-          <strong>${escapeHTML(item.title)}</strong>
-          <span>${escapeHTML(item.subtitle)}</span>
-        </div>
-      </button>
-    `).join("") : `
-      <div class="agenda-empty">
-        <svg><use href="#i-calendar"></use></svg>
-        <p>这一天还没有安排<br>保留空白，也是一种选择</p>
-      </div>
-    `;
-  }
-
-  function activeKnowledgeQuestion() {
-    const questions = state.knowledge?.questions || [];
-    return questions.find((question) => question.id === state.knowledge?.activeQuestionId) || questions[0] || null;
-  }
-
-  function knowledgeGraphData(question) {
-    if (!question) return { evidence: [], insights: [], actions: [] };
-    const linkedBooks = state.books
-      .filter((book) => book.questionId === question.id)
-      .slice(0, 3)
-      .map((book) => ({
-        key: `evidence-book-${book.id}`,
-        type: "evidence",
-        icon: "#i-book",
-        title: book.title,
-        subtitle: "阅读证据",
-        entity: "book",
-        id: book.id
-      }));
-    const customEvidence = (question.evidence || []).slice(0, 3).map((item) => ({
-      key: item.id,
-      type: "evidence",
-      icon: item.type === "project" ? "#i-spark" : "#i-link",
-      title: item.title,
-      subtitle: item.subtitle || "研究证据",
-      view: item.targetType,
-      entity: item.targetId ? item.targetType : "",
-      id: item.targetId || ""
-    }));
-    const linkedTasks = state.tasks
-      .filter((task) => task.questionId === question.id)
-      .slice(0, 3)
-      .map((task) => ({
-        key: `action-task-${task.id}`,
-        type: "action",
-        icon: "#i-task",
-        title: task.title,
-        subtitle: task.done ? "已完成" : relativeDateLabel(task.due, true),
-        entity: "task",
-        id: task.id,
-        done: task.done
-      }));
-    const linkedApplications = question.id === "question-job-ready"
-      ? state.applications.slice(0, 2).map((app) => ({
-          key: `action-app-${app.id}`,
-          type: "action",
-          icon: "#i-briefcase",
-          title: app.nextAction || `${app.company} 下一步`,
-          subtitle: `${app.company} · ${STAGE_META[app.stage]?.label || "机会"}`,
-          entity: "application",
-          id: app.id
-        }))
-      : [];
-    return {
-      evidence: [...customEvidence, ...linkedBooks].slice(0, 3),
-      insights: (question.insights || []).slice(0, 3).map((insight) => ({
-        key: insight.id,
-        type: "insight",
-        icon: insight.confidence === "hypothesis" ? "#i-spark" : "#i-target",
-        title: insight.text,
-        subtitle: insight.confidence === "hypothesis" ? "待验证假设" : "当前判断",
-        entity: "question",
-        id: question.id
-      })),
-      actions: [...linkedTasks, ...linkedApplications].slice(0, 4),
-      outcome: question.outcome
-        ? { key: `outcome-${question.id}`, type: "result", icon: "#i-check", title: question.outcome, subtitle: "阶段结果" }
-        : null
-    };
-  }
-
-  function knowledgeProgress(question, graph) {
-    const evidenceScore = Math.min(30, graph.evidence.length * 7);
-    const insightScore = Math.min(30, graph.insights.length * 9);
-    const actionTasks = graph.actions.filter((item) => item.entity === "task");
-    const doneScore = actionTasks.length
-      ? Math.round((actionTasks.filter((item) => item.done).length / actionTasks.length) * 40)
-      : 0;
-    return clamp(evidenceScore + insightScore + doneScore, 0, 100);
-  }
-
-  function renderKnowledge() {
-    const allQuestions = state.knowledge?.questions || [];
-    const filteredQuestions = knowledgeFilter === "all"
-      ? allQuestions
-      : allQuestions.filter((question) => question.status === knowledgeFilter);
-    const activeQuestion = filteredQuestions.find((question) => question.id === state.knowledge.activeQuestionId)
-      || filteredQuestions[0]
-      || null;
-    if (activeQuestion) state.knowledge.activeQuestionId = activeQuestion.id;
-
-    document.querySelectorAll("#knowledge-filters button").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.knowledgeFilter === knowledgeFilter);
-    });
-
-    const tabs = document.getElementById("knowledge-question-tabs");
-    tabs.innerHTML = filteredQuestions.length ? filteredQuestions.map((question, index) => {
-      const meta = KNOWLEDGE_STATUS[question.status] || KNOWLEDGE_STATUS.exploring;
-      const graph = knowledgeGraphData(question);
-      const progress = knowledgeProgress(question, graph);
-      return `
-        <button class="knowledge-question-tab ${question.id === activeQuestion?.id ? "is-active" : ""}" data-knowledge-question="${escapeHTML(question.id)}">
-          <span class="knowledge-question-no">Q${String(index + 1).padStart(2, "0")}</span>
-          <span class="knowledge-question-copy">
-            <strong>${escapeHTML(question.title)}</strong>
-            <small><i style="--status-color:${meta.color}"></i>${meta.label} · ${graph.evidence.length + graph.insights.length} 个连接</small>
-          </span>
-          <span class="knowledge-question-progress">${progress}%</span>
-        </button>
-      `;
-    }).join("") : `<div class="knowledge-empty">当前筛选下没有问题</div>`;
-
-    if (!activeQuestion) {
-      document.getElementById("knowledge-question-title").textContent = "从一个真实问题开始";
-      document.getElementById("knowledge-graph-canvas").innerHTML = `<div class="knowledge-empty">还没有知识问题</div>`;
-      document.getElementById("knowledge-detail").innerHTML = `<button class="primary-button" data-open-form="question">新建问题</button>`;
-      return;
-    }
-
-    const questionIndex = allQuestions.findIndex((question) => question.id === activeQuestion.id);
-    const graph = knowledgeGraphData(activeQuestion);
-    const statusMeta = KNOWLEDGE_STATUS[activeQuestion.status] || KNOWLEDGE_STATUS.exploring;
-    const progress = knowledgeProgress(activeQuestion, graph);
-    document.getElementById("knowledge-question-index").textContent = `QUESTION / ${String(questionIndex + 1).padStart(2, "0")}`;
-    document.getElementById("knowledge-question-title").textContent = activeQuestion.title;
-    document.getElementById("knowledge-edit").dataset.questionId = activeQuestion.id;
-
-    const svgLines = [
-      ...graph.evidence.map((_, index) => {
-        const positions = [[145, 160], [115, 285], [160, 410], [250, 475]];
-        const [x, y] = positions[index] || positions[0];
-        return `<path class="graph-line evidence-line" d="M500 280 C${(500 + x) / 2} ${(280 + y) / 2}, ${(500 + x) / 2} ${y}, ${x} ${y}"/>`;
-      }),
-      ...graph.insights.map((_, index) => {
-        const positions = [[840, 135], [885, 275], [825, 415]];
-        const [x, y] = positions[index] || positions[0];
-        return `<path class="graph-line insight-line" d="M500 280 C${(500 + x) / 2} ${y}, ${(500 + x) / 2} ${y}, ${x} ${y}"/>`;
-      }),
-      ...graph.actions.map((_, index) => {
-        const positions = [[360, 500], [485, 510], [615, 500], [730, 465]];
-        const [x, y] = positions[index] || positions[0];
-        return `<path class="graph-line action-line" d="M500 280 C500 ${(280 + y) / 2}, ${x} ${(280 + y) / 2}, ${x} ${y}"/>`;
-      }),
-      ...(graph.outcome ? [`<path class="graph-line result-line" d="M500 180 L500 95"/>`] : [])
-    ].join("");
-
-    const renderNode = (item, x, y, className = "") => `
-      <button class="knowledge-node ${item.type} ${className}" style="--node-x:${x / 10}%;--node-y:${y / 5.6}%"
-        ${item.entity ? `data-knowledge-entity="${escapeHTML(item.entity)}" data-knowledge-id="${escapeHTML(item.id)}"` : ""}
-        ${item.view ? `data-knowledge-view="${escapeHTML(item.view)}"` : ""}>
-        <span class="knowledge-node-icon"><svg><use href="${item.icon || "#i-link"}"></use></svg></span>
-        <span class="knowledge-node-copy">
-          <strong>${escapeHTML(item.title)}</strong>
-          <small>${escapeHTML(item.subtitle)}</small>
-        </span>
-      </button>
-    `;
-
-    const evidenceNodes = graph.evidence.map((item, index) => {
-      const positions = [[145, 160], [115, 285], [160, 410], [250, 475]];
-      const [x, y] = positions[index] || positions[0];
-      return renderNode(item, x, y);
-    }).join("");
-    const insightNodes = graph.insights.map((item, index) => {
-      const positions = [[840, 135], [885, 275], [825, 415]];
-      const [x, y] = positions[index] || positions[0];
-      return renderNode(item, x, y);
-    }).join("");
-    const actionNodes = graph.actions.map((item, index) => {
-      const positions = [[360, 500], [485, 510], [615, 500], [730, 465]];
-      const [x, y] = positions[index] || positions[0];
-      return renderNode(item, x, y);
-    }).join("");
-
-    document.getElementById("knowledge-graph-canvas").innerHTML = `
-      <svg class="knowledge-graph-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">${svgLines}</svg>
-      <button class="knowledge-node question" style="--node-x:50%;--node-y:50%" data-knowledge-entity="question" data-knowledge-id="${escapeHTML(activeQuestion.id)}">
-        <span class="knowledge-node-icon"><svg><use href="#i-target"></use></svg></span>
-        <span class="knowledge-node-copy">
-          <strong>${escapeHTML(activeQuestion.title)}</strong>
-          <small>${statusMeta.label} · ${progress}% 成熟度</small>
-        </span>
-      </button>
-      ${evidenceNodes}
-      ${insightNodes}
-      ${actionNodes}
-      ${graph.outcome ? `<button class="knowledge-node result" style="--node-x:50%;--node-y:16.96%" data-knowledge-entity="question" data-knowledge-id="${escapeHTML(activeQuestion.id)}"><span class="knowledge-node-icon"><svg><use href="#i-check"></use></svg></span><span class="knowledge-node-copy"><strong>${escapeHTML(graph.outcome)}</strong><small>阶段结果</small></span></button>` : ""}
-      ${!graph.evidence.length ? `<span class="graph-placeholder evidence-placeholder">链接一本书或研究证据</span>` : ""}
-      ${!graph.actions.length ? `<span class="graph-placeholder action-placeholder">为这个问题添加第一步行动</span>` : ""}
-    `;
-
-    const deadlineLabel = activeQuestion.deadline
-      ? (() => {
-          const days = dayDiff(new Date(), parseISO(activeQuestion.deadline));
-          return days >= 0 ? `距截止 ${days} 天` : `已过期 ${Math.abs(days)} 天`;
-        })()
-      : "长期开放问题";
-    document.getElementById("knowledge-detail").innerHTML = `
-      <div class="knowledge-detail-top">
-        <span class="stage-pill" style="--stage-color:${statusMeta.color};--stage-bg:${statusMeta.bg}">${statusMeta.label}</span>
-        <span>${escapeHTML(deadlineLabel)}</span>
-      </div>
-      <div class="knowledge-detail-progress">
-        <div><span>问题成熟度</span><strong>${progress}%</strong></div>
-        <div class="progress-track"><i style="--width:${progress}%"></i></div>
-      </div>
-      <section class="knowledge-judgement">
-        <span>当前判断 / WORKING JUDGEMENT</span>
-        <p>${escapeHTML(activeQuestion.judgment || "还没有形成判断。继续补充证据，并写下你目前最相信的解释。")}</p>
-      </section>
-      <section class="knowledge-next">
-        <span>下一步 / NEXT MOVE</span>
-        <p>${escapeHTML(activeQuestion.nextAction || "为这个问题设计一个最小验证行动。")}</p>
-        <div class="knowledge-next-actions">
-          <button class="text-link" data-open-form="task" data-question-preset="${escapeHTML(activeQuestion.id)}">转化为行动 <svg><use href="#i-arrow-right"></use></svg></button>
-          <button class="text-link" data-open-form="experiment" data-question-preset="${escapeHTML(activeQuestion.id)}">转化为作品实验 <svg><use href="#i-arrow-right"></use></svg></button>
-        </div>
-      </section>
-      <div class="knowledge-counts">
-        <div><strong>${graph.evidence.length}</strong><span>证据</span></div>
-        <div><strong>${graph.insights.length}</strong><span>洞察</span></div>
-        <div><strong>${graph.actions.length}</strong><span>行动</span></div>
-      </div>
-      <button class="knowledge-detail-edit" data-knowledge-edit="${escapeHTML(activeQuestion.id)}">
-        编辑问题与判断 <svg><use href="#i-arrow-up-right"></use></svg>
-      </button>
-    `;
-  }
-
-  function renderReading() {
-    applyExternalLinks();
-    const reading = state.books.filter((book) => book.status === "reading");
-    const finished = state.books.filter((book) => book.status === "finished");
-    const queued = state.books.filter((book) => book.status === "queued");
-    const linkedBooks = state.books.filter((book) => ["demo", "notion"].includes(book.source));
-    const pages = state.books.reduce((sum, book) => sum + (Number(book.currentPage) || 0), 0);
-    document.getElementById("reading-year-label").textContent = "READING LOG";
-    document.getElementById("reading-metrics").innerHTML = `
-      <div class="reading-metric dark">
-        <span>在读</span>
-        <strong>${reading.length}<small> 本</small></strong>
-        <p>${reading.length ? `平均完成 ${Math.round(reading.reduce((sum, book) => sum + Number(book.progress || 0), 0) / reading.length)}%` : "暂无在读"}</p>
-      </div>
-      <div class="reading-metric">
-        <span>历史已读</span>
-        <strong>${finished.length}<small> 本</small></strong>
-      </div>
-      <div class="reading-metric">
-        <span>待读</span>
-        <strong>${queued.length}<small> 本</small></strong>
-      </div>
-      <div class="reading-metric">
-        <span>外部收录</span>
-        <strong>${linkedBooks.length}<small> 本</small></strong>
-        <p>${pages ? `${pages.toLocaleString("zh-CN")} 页` : "页数待补"}</p>
-      </div>
-    `;
-
-    const currentRoot = document.getElementById("current-books");
-    const spotlightBooks = reading.length ? reading.slice(0, 2) : finished.slice(0, 2);
-    document.querySelector(".currently-reading h2").textContent = reading.length ? "正在阅读" : "最近阅读";
-    currentRoot.innerHTML = spotlightBooks.length ? spotlightBooks.map((book) => {
-      const palette = BOOK_COLORS[book.color] || BOOK_COLORS.forest;
-      const pageLabel = book.pages ? `${Number(book.currentPage) || 0} / ${Number(book.pages)} 页` : "页数未录入";
-      return `
-        <article class="book-spotlight-card" data-book-edit="${escapeHTML(book.id)}">
-          <div class="book-cover" style="--book-color:${palette.color};--book-text:${palette.text}">
-            <span>TRACE LIBRARY</span>
-            <strong>${escapeHTML(book.title)}</strong>
-          </div>
-          <div class="book-spotlight-copy">
-            <div class="book-status-line"><strong>${BOOK_STATUS[book.status]}</strong><span>${pageLabel}</span></div>
-            <h3>${escapeHTML(book.title)}</h3>
-            <p>${escapeHTML(book.author)}</p>
-            <div class="book-progress-bar"><i style="--width:${Number(book.progress) || 0}%"></i></div>
-            <div class="book-spotlight-actions">
-              <span>${Number(book.progress) || 0}% COMPLETE</span>
-              ${book.status === "reading"
-                ? `<button class="mini-text-button" data-book-advance="${escapeHTML(book.id)}">继续阅读 <svg><use href="#i-arrow-right"></use></svg></button>`
-                : `<button class="mini-text-button" data-book-edit="${escapeHTML(book.id)}">补充笔记 <svg><use href="#i-arrow-right"></use></svg></button>`}
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("") : `<div class="empty-state" style="grid-column:1/-1"><svg><use href="#i-book"></use></svg><p>书架正在等待下一本书</p><button data-open-form="book">添加一本书</button></div>`;
-
-    const quoteBook = reading.find((book) => book.quote) || state.books.find((book) => book.quote);
-    if (quoteBook) {
-      document.getElementById("reading-quote-large").textContent = `“${quoteBook.quote}”`;
-      document.getElementById("reading-quote-source").textContent = `— 《${quoteBook.title}》`;
-    } else {
-      document.getElementById("reading-quote-large").textContent = "“暂无摘录”";
-      document.getElementById("reading-quote-source").textContent = "";
-    }
-
-    document.querySelectorAll("#book-filters button").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.bookFilter === bookFilter);
-    });
-
-    const visibleBooks = bookFilter === "all" ? state.books : state.books.filter((book) => book.status === bookFilter);
-    const shelf = document.getElementById("book-shelf");
-    shelf.innerHTML = visibleBooks.length ? visibleBooks.map((book) => {
-      const palette = BOOK_COLORS[book.color] || BOOK_COLORS.forest;
-      return `
-        <article class="shelf-book" data-book-edit="${escapeHTML(book.id)}" role="button" tabindex="0">
-          <div class="shelf-book-top">
-            <div class="book-cover" style="--book-color:${palette.color};--book-text:${palette.text}">
-              <span>TRACE</span>
-              <strong>${escapeHTML(book.title)}</strong>
-            </div>
-            <span class="book-format">${BOOK_STATUS[book.status]}</span>
-          </div>
-          <h3>${escapeHTML(book.title)}</h3>
-          <p class="book-author">${escapeHTML(book.author)}</p>
-          <div class="shelf-book-footer">
-            <div class="shelf-tags">${(book.tags || []).slice(0, 2).map((tag) => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
-            <div class="shelf-progress"><span>${Number(book.progress) || 0}%</span><span>${book.status === "finished" ? "已读" : (book.pages ? `${Number(book.currentPage) || 0} 页` : "页数待补")}</span></div>
-            <div class="book-progress-bar"><i style="--width:${Number(book.progress) || 0}%"></i></div>
-          </div>
-        </article>
-      `;
-    }).join("") : `<div class="empty-state" style="grid-column:1/-1"><svg><use href="#i-book"></use></svg><p>这个分类下还没有书</p><button data-open-form="book">添加一本书</button></div>`;
-  }
-
-  function renderExperimentCard(experiment) {
-    const stage = EXPERIMENT_STAGE_META[experiment.stage] || EXPERIMENT_STAGE_META.observe;
-    const question = state.knowledge.questions.find((item) => item.id === experiment.questionId);
-    const contact = state.contacts.find((item) => item.id === experiment.contactId);
-    return `
-      <article class="experiment-card" data-experiment-edit="${escapeHTML(experiment.id)}">
-        <div class="experiment-card-top">
-          <span class="stage-pill" style="--stage-color:${stage.color};--stage-bg:${stage.bg}">${stage.label}</span>
-          <span>${escapeHTML(experiment.format || "产品实验")}</span>
-        </div>
-        <h3>${escapeHTML(experiment.title)}</h3>
-        <p class="experiment-problem">${escapeHTML(experiment.problem || "问题尚未定义")}</p>
-        <div class="experiment-context">
-          <div><span>USER / 使用者</span><strong>${escapeHTML(experiment.targetUser || "待明确")}</strong></div>
-          <div><span>BOUNDARY / 技术边界</span><strong>${escapeHTML(experiment.technologyBoundary || "待判断")}</strong></div>
-        </div>
-        <div class="experiment-links">
-          ${question ? `<span><svg><use href="#i-target"></use></svg>${escapeHTML(question.shortTitle || question.title)}</span>` : ""}
-          ${contact ? `<span><svg><use href="#i-people"></use></svg>${escapeHTML(contact.name)}</span>` : ""}
-          ${experiment.outputLink ? `<a href="${escapeHTML(safeHref(experiment.outputLink))}" target="_blank" rel="noreferrer"><svg><use href="#i-arrow-up-right"></use></svg>查看输出</a>` : ""}
-        </div>
-        <div class="experiment-next">
-          <span>NEXT EXPERIMENT / 下一步</span>
-          <strong>${escapeHTML(experiment.nextAction || "设计一次最小用户验证")}</strong>
-          <small>${experiment.nextDate ? escapeHTML(relativeDateLabel(experiment.nextDate, false)) : "未排期"}</small>
-        </div>
-        <button class="experiment-task-button" data-open-form="task" data-experiment-preset="${escapeHTML(experiment.id)}">
-          转化为行动 <svg><use href="#i-arrow-right"></use></svg>
-        </button>
-      </article>
-    `;
-  }
-
-  function renderCareer() {
-    applyExternalLinks();
-    const experiments = state.experiments || [];
-    const experimentStages = Object.fromEntries(
-      Object.keys(EXPERIMENT_STAGE_META).map((stage) => [
-        stage,
-        experiments.filter((experiment) => experiment.stage === stage).length
-      ])
-    );
-    document.getElementById("job-count-badge").textContent = state.applications.length;
-    document.getElementById("experiment-metrics").innerHTML = [
-      { label: "全部实验", value: experiments.length, suffix: "个" },
-      { label: "原型中", value: experimentStages.prototype, suffix: "个" },
-      { label: "用户验证", value: experimentStages.validate, suffix: "个" },
-      { label: "已输出", value: experimentStages.output, suffix: "个" }
-    ].map((metric) => `
-      <div><span>${metric.label}</span><strong>${metric.value}<small> ${metric.suffix}</small></strong></div>
-    `).join("");
-    document.getElementById("experiment-grid").innerHTML = experiments.length
-      ? [...experiments].sort((a, b) => String(a.nextDate || "9999").localeCompare(String(b.nextDate || "9999"))).map(renderExperimentCard).join("")
-      : `<div class="empty-state" style="grid-column:1/-1"><svg><use href="#i-spark"></use></svg><p>暂无作品实验</p><button data-open-form="experiment">新建实验</button></div>`;
-
-    document.querySelectorAll("[data-career-mode]").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.careerMode === careerMode);
-    });
-    document.querySelectorAll("[data-career-panel]").forEach((panel) => {
-      const isActive = panel.dataset.careerPanel === careerMode;
-      panel.classList.toggle("is-active", isActive);
-      panel.hidden = !isActive;
-    });
-
-    const stages = ["saved", "applied", "interview", "offer"];
-    const counts = Object.fromEntries(stages.map((stage) => [stage, state.applications.filter((app) => app.stage === stage).length]));
-    const closedApps = state.applications
-      .filter((app) => app.stage === "closed")
-      .sort((a, b) => String(b.appliedAt || "").localeCompare(String(a.appliedAt || "")));
-    const outreach = state.applications.filter((app) => ["applied", "interview"].includes(app.stage)).length;
-    const total = state.applications.length;
-    const activeTotal = total - closedApps.length;
-    const responseRate = total ? Math.round(((counts.interview + counts.offer) / total) * 100) : 0;
-    const maxCount = Math.max(...Object.values(counts), 1);
-
-    document.getElementById("career-summary").innerHTML = `
-      <div class="career-summary-main">
-        <span>全部机会</span>
-        <div><strong>${total}</strong><small>个机会已记录</small></div>
-        <span>${activeTotal} 个仍在推进 · ${closedApps.length} 个已结束 · 面试/Offer ${responseRate}%</span>
-      </div>
-      ${stages.map((stage) => {
-        const meta = STAGE_META[stage];
-        return `
-          <div class="career-summary-stage">
-            <span>${meta.label.toUpperCase()} / ${stage.toUpperCase()}</span>
-            <strong>${counts[stage]}</strong>
-            <i style="--fill:${Math.round((counts[stage] / maxCount) * 100)}%;--stage-color:${meta.fill}"></i>
-          </div>
-        `;
-      }).join("")}
-    `;
-
-    const pipeline = document.getElementById("career-pipeline");
-    pipeline.innerHTML = stages.map((stage) => {
-      const meta = STAGE_META[stage];
-      const apps = state.applications.filter((app) => app.stage === stage);
-      return `
-        <section class="pipeline-column" data-stage="${stage}" style="--stage-color:${meta.fill}">
-          <div class="pipeline-head">
-            <div><i></i><h3>${meta.label}</h3></div>
-            <span class="pipeline-count">${apps.length}</span>
-          </div>
-          <div class="pipeline-body">
-            ${apps.map(renderOpportunityCard).join("")}
-            <button class="pipeline-add" data-open-form="application" data-preset-stage="${stage}">
-              <svg><use href="#i-plus"></use></svg>添加机会
-            </button>
-          </div>
-        </section>
-      `;
-    }).join("");
-
-    document.getElementById("closed-applications").innerHTML = closedApps.length ? `
-      <div class="closed-applications-head">
-        <div>
-          <span class="section-kicker">已结束</span>
-          <h2>已结束机会</h2>
-        </div>
-        <p>${closedApps.length} 条记录</p>
-      </div>
-      <div class="closed-applications-grid">
-        ${closedApps.map(renderOpportunityCard).join("")}
-      </div>
-    ` : "";
-  }
-
-  function renderOpportunityCard(app) {
-    const stage = STAGE_META[app.stage] || STAGE_META.saved;
-    const stageOrder = ["saved", "applied", "interview", "offer"];
-    const nextStageKey = stageOrder[Math.min(stageOrder.indexOf(app.stage) + 1, stageOrder.length - 1)];
-    const nextStage = STAGE_META[nextStageKey] || stage;
-    const mark = companyStyle(app.company);
-    const contact = state.contacts.find((item) => item.id === app.contactId);
-    const isClosed = app.stage === "closed";
-    const activityDate = app.nextDate || app.appliedAt;
-    const activityLabel = activityDate
-      ? `${app.nextDate ? "下次" : "投递"} · ${relativeDateLabel(activityDate, false)}`
-      : "未排期";
-    const detailLabel = app.note ? "REVIEW / 复盘" : "SOURCE STATUS / 来源状态";
-    const detailText = app.note || app.sourceStatus || app.nextAction || "补充复盘与下一步";
-    return `
-      <article class="opportunity-card ${isClosed ? "is-closed" : ""}" draggable="${isClosed ? "false" : "true"}" data-app-id="${escapeHTML(app.id)}" data-app-edit="${escapeHTML(app.id)}">
-        <div class="opportunity-top">
-          <span class="company-mark" style="--mark-bg:${mark.bg};--mark-color:${mark.color}">${escapeHTML(firstCharacter(app.company))}</span>
-          <div class="opportunity-title">
-            <h4>${escapeHTML(app.company)}</h4>
-            <p>${escapeHTML(app.role)}</p>
-          </div>
-        </div>
-        <span class="stage-pill" style="--stage-color:${stage.color};--stage-bg:${stage.bg}">${escapeHTML(app.sourceStatus || stage.label)}</span>
-        <div class="next-action-mini">
-          <svg><use href="#i-target"></use></svg>
-          <span>${detailLabel}<strong>${escapeHTML(detailText)}</strong></span>
-        </div>
-        <div class="opportunity-foot">
-          <span>${escapeHTML(activityLabel)}</span>
-          <div class="opportunity-actions">
-            ${app.source === "external-sheet" ? `<span class="opportunity-source">外部表格</span>` : ""}
-            ${contact ? `<span class="opportunity-contact"><svg><use href="#i-people"></use></svg>${escapeHTML(contact.name)}</span>` : ""}
-            ${!isClosed && app.stage !== "offer" ? `<button class="opportunity-advance" data-app-advance="${escapeHTML(app.id)}" aria-label="推进到${nextStage.label}" title="推进到${nextStage.label}"><svg><use href="#i-arrow-right"></use></svg></button>` : ""}
-            <button data-app-edit="${escapeHTML(app.id)}" aria-label="编辑机会"><svg><use href="#i-more"></use></svg></button>
-          </div>
-        </div>
-      </article>
-    `;
-  }
-
   function contactIsDue(contact) {
     return contact.nextFollowUp && dayDiff(new Date(), parseISO(contact.nextFollowUp)) <= 1;
   }
@@ -3247,17 +2126,9 @@
     setText("profile-education-detail", profile.educationDetail);
     setText("profile-research-focus", profile.researchFocus);
     setText("profile-narrative", profile.narrative);
-    setText("career-entry-label", profile.career?.entry);
-    setText("career-entry-desc", profile.career?.entryDesc);
-    setText("career-destination-label", profile.career?.destination);
-    setText("career-destination-desc", profile.career?.destinationDesc);
     setText("growth-philosophy-title", profile.growthPhilosophy?.title);
     setText("growth-philosophy-statement", profile.growthPhilosophy?.statement);
     setText("growth-equation", profile.growthPhilosophy?.equation);
-    setText("career-city-horizon", profile.cityPlan?.horizon);
-    setText("career-life-base", profile.cityPlan?.lifeBase);
-    setText("career-work-cities", profile.cityPlan?.workCities);
-    setText("career-city-statement", profile.cityPlan?.statement);
     document.getElementById("profile-avatar-large").textContent = avatar;
     document.getElementById("profile-tags").innerHTML = (state.profile.tags || []).map((tag) => `<span>${escapeHTML(tag)}</span>`).join("");
     document.getElementById("profile-skills").innerHTML = (profile.skills || []).map((skill) => `<span>${escapeHTML(skill)}</span>`).join("");
@@ -3295,9 +2166,6 @@
         <p>${escapeHTML(principle)}</p>
       </div>
     `).join("");
-    document.getElementById("career-capability-track").innerHTML = (profile.career?.capabilities || []).map((capability, index) => `
-      <div class="capability-step"><span>0${index + 1}</span>${escapeHTML(capability)}</div>
-    `).join("");
     document.getElementById("evidence-grid").innerHTML = (profile.evidence || []).map((item, index) => `
       <article class="evidence-card">
         <div class="evidence-card-top">
@@ -3315,11 +2183,11 @@
     document.getElementById("profile-days").textContent = daysSinceStart();
     document.getElementById("profile-completed").textContent = state.tasks.filter((task) => task.done).length;
     document.getElementById("profile-contacts").textContent = state.contacts.length;
-    document.getElementById("profile-experiments").textContent = (state.experiments || []).length;
+    document.getElementById("profile-experiments").textContent = state.tasks.filter((task) => task.done && task.due && isWithinWeek(task.due)).length;
     document.getElementById("map-avatar").textContent = avatar;
     document.getElementById("map-name").textContent = state.profile.name;
-    document.getElementById("map-reading-count").textContent = `${state.books.length} 本`;
-    document.getElementById("map-career-count").textContent = `${state.applications.length} 个机会`;
+    document.getElementById("map-overview-count").textContent = `${tasksForDate(dateToISO(new Date())).length} 项今日`;
+    document.getElementById("map-week-count").textContent = `${state.tasks.filter((task) => task.due && isWithinWeek(task.due)).length} 项本周`;
     document.getElementById("map-people-count").textContent = `${state.contacts.length} 人`;
     document.getElementById("map-task-count").textContent = `${state.tasks.filter((task) => !task.done).length} 项`;
   }
@@ -3371,30 +2239,6 @@
           entityType: "task",
           id: task.id
         });
-      }
-    });
-    state.books.forEach((book) => {
-      if (matches(`${book.title} ${book.author} ${(book.tags || []).join(" ")}`)) {
-        results.push({ group: "阅读", type: "book", icon: "#i-book", title: book.title, subtitle: `${book.author} · ${BOOK_STATUS[book.status]}`, view: "reading", entityType: "book", id: book.id });
-      }
-    });
-    (state.experiments || []).forEach((experiment) => {
-      if (matches(`${experiment.title} ${experiment.problem} ${experiment.targetUser} ${experiment.evidence} ${experiment.technologyBoundary}`)) {
-        results.push({
-          group: "作品实验",
-          type: "experiment",
-          icon: "#i-spark",
-          title: experiment.title,
-          subtitle: `${EXPERIMENT_STAGE_META[experiment.stage]?.label || "实验"} · ${experiment.format || "产品实验"}`,
-          view: "career",
-          entityType: "experiment",
-          id: experiment.id
-        });
-      }
-    });
-    state.applications.forEach((app) => {
-      if (matches(`${app.company} ${app.role} ${app.nextAction} ${app.note}`)) {
-        results.push({ group: "职业", type: "career", icon: "#i-briefcase", title: `${app.company} · ${app.role}`, subtitle: `${STAGE_META[app.stage]?.label || "机会"} · ${app.nextAction || "等待下一步"}`, view: "career", entityType: "application", id: app.id });
       }
     });
     state.contacts.forEach((contact) => {
@@ -3471,26 +2315,6 @@
     overlay.setAttribute("aria-hidden", "false");
   }
 
-  async function refreshKnowledgeAtlasMeta() {
-    return;
-  }
-
-  function openKnowledgeAtlas() {
-    const overlay = document.getElementById("knowledge-atlas-overlay");
-    if (!overlay) return;
-    overlay.classList.add("is-open");
-    overlay.setAttribute("aria-hidden", "false");
-    document.body.classList.add("is-atlas-open");
-  }
-
-  function closeKnowledgeAtlas() {
-    const overlay = document.getElementById("knowledge-atlas-overlay");
-    if (!overlay) return;
-    overlay.classList.remove("is-open");
-    overlay.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("is-atlas-open");
-  }
-
   function closeOverlays(restoreFocus = true) {
     ["modal-overlay", "quick-add-overlay", "search-overlay"].forEach((id) => {
       const element = document.getElementById(id);
@@ -3559,12 +2383,8 @@
       task: "PLAN / 计划事项",
       completion: "RECORD / 记录事项",
       event: "SCHEDULE / 日程",
-      book: "READING / 阅读",
-      question: "KNOWLEDGE / 问题",
-      experiment: "PRODUCT LAB / 作品实验",
       dayReview: "DAILY REVIEW / 今日评分",
       weekReview: "WEEKLY RECORD / 每周复盘",
-      application: "CAREER / 职业",
       contact: "CONNECTION / 价值网络",
       lifePlan: "LIFE PORTFOLIO / 主账本",
       profile: "IDENTITY / 档案"
@@ -3577,8 +2397,7 @@
       ? {
           ...state.profile,
           portfolioLink: state.links?.portfolio || "",
-          notionLink: state.links?.notion || "",
-          jobTrackerLink: state.links?.jobTracker || ""
+          notionLink: state.links?.notion || ""
         }
       : (getEntity(type, id) || {});
     form.innerHTML = buildForm(type, { ...preset, ...entity });
@@ -3594,11 +2413,7 @@
     if (!id) return null;
     if (type === "task") return state.tasks.find((item) => item.id === id);
     if (type === "event") return state.events.find((item) => item.id === id);
-    if (type === "book") return state.books.find((item) => item.id === id);
-    if (type === "application") return state.applications.find((item) => item.id === id);
     if (type === "contact") return state.contacts.find((item) => item.id === id);
-    if (type === "question") return state.knowledge.questions.find((item) => item.id === id);
-    if (type === "experiment") return (state.experiments || []).find((item) => item.id === id);
     if (type === "dayReview" || type === "weekReview") return (state.reviews || []).find((item) => item.id === id);
     if (type === "profile") return state.profile;
     return null;
@@ -3606,34 +2421,9 @@
 
   function linkOptions(selected = "") {
     const options = [{ value: "self:", label: "不关联具体条目" }];
-    state.books.forEach((book) => options.push({ value: `reading:${book.id}`, label: `阅读 · ${book.title}` }));
-    state.applications.forEach((app) => options.push({ value: `career:${app.id}`, label: `职业 · ${app.company} ${app.role}` }));
     state.contacts.forEach((contact) => options.push({ value: `people:${contact.id}`, label: `关系 · ${contact.name}` }));
-    options.find((option) => option.value === selected) || (options[0].selected = true);
-    return options;
-  }
-
-  function taskLinkOptions(growthTrack, selected = "") {
-    const options = [{ value: "self:", label: "不关联具体条目" }];
-    if (growthTrack === "learning") {
-      state.books.forEach((book) => options.push({ value: `reading:${book.id}`, label: `书籍 · ${book.title}` }));
-    }
-    if (growthTrack === "work") {
-      state.applications.forEach((app) => options.push({ value: `career:${app.id}`, label: `机会 · ${app.company} ${app.role}` }));
-    }
-    if (growthTrack === "social") {
-      state.contacts
-        .filter((contact) => contact.core)
-        .forEach((contact) => options.push({ value: `people:${contact.id}`, label: `关系 · ${contact.name}` }));
-    }
-    if (growthTrack === "output") {
-      (state.experiments || []).forEach((experiment) => {
-        options.push({ value: `experiment:${experiment.id}`, label: `作品实验 · ${experiment.title}` });
-      });
-    }
-    if (selected && !options.some((option) => option.value === selected)) {
-      const selectedOption = linkOptions(selected).find((option) => option.value === selected);
-      if (selectedOption) options.push(selectedOption);
+    if (selected && options.some((option) => option.value === selected)) {
+      options.find((option) => option.value === selected).selected = true;
     }
     return options;
   }
@@ -3816,9 +2606,6 @@
             items: Object.entries(GROWTH_TRACK_META).map(([value, meta]) => ({ value, label: meta.label }))
           })}
           <input id="field-topic" name="topic" type="hidden" value="${escapeHTML(selectedTopic)}">
-          ${formField("关联知识问题", "questionId", "select", data.questionId || "", {
-            items: [{ value: "", label: "暂不关联问题" }, ...(state.knowledge?.questions || []).map((question) => ({ value: question.id, label: question.shortTitle || question.title }))]
-          })}
           ${formField("日期与时间", "schedule", "datetime-local", scheduleValue, { required: true, hint: "00:00 表示全天" })}
           ${formField("预计分钟", "duration", "number", data.duration || 30, { min: 5, max: 480, step: 5, required: true })}
           ${formField("优先级", "priority", "select", data.priority || "medium", {
@@ -3866,77 +2653,6 @@
       `;
     }
 
-    if (type === "experiment") {
-      return `
-        <div class="form-grid">
-          ${formField("作品 / 实验名称", "title", "text", data.title || "", {
-            full: true,
-            required: true,
-            placeholder: "例如：面向潮玩买手的周度趋势雷达"
-          })}
-          ${formField("实验阶段", "stage", "select", data.stage || "observe", {
-            items: Object.entries(EXPERIMENT_STAGE_META).map(([value, meta]) => ({ value, label: meta.label }))
-          })}
-          ${formField("输出形态", "format", "select", data.format || "用户研究", {
-            items: EXPERIMENT_FORMATS.map((format) => ({ value: format, label: format }))
-          })}
-          ${formField("目标使用者", "targetUser", "text", data.targetUser || "", {
-            full: true,
-            placeholder: "谁遇到了什么问题？尽量具体到角色与场景。"
-          })}
-          ${formField("真实问题", "problem", "textarea", data.problem || "", {
-            full: true,
-            placeholder: "不要先写功能，先写谁在什么场景下遇到了什么困难。"
-          })}
-          ${formField("事实与证据", "evidence", "textarea", data.evidence || "", {
-            full: true,
-            placeholder: "访谈、观察、数据、既有作品或 research finding"
-          })}
-          ${formField("技术能力边界", "technologyBoundary", "textarea", data.technologyBoundary || "", {
-            full: true,
-            placeholder: "技术目前能做什么、不能做什么，成本、伦理和可靠性限制是什么？"
-          })}
-          ${formField("价值假设", "valueHypothesis", "textarea", data.valueHypothesis || "", {
-            full: true,
-            placeholder: "如果这个作品成立，使用者会获得什么可观察的价值？"
-          })}
-          ${formField("下一步实验", "nextAction", "textarea", data.nextAction || "", {
-            full: true,
-            placeholder: "设计一个能验证假设的最小行动。"
-          })}
-          ${formField("下一步日期", "nextDate", "date", data.nextDate || today)}
-          ${formField("关联知识问题", "questionId", "select", data.questionId || "", {
-            items: [{ value: "", label: "暂不关联问题" }, ...(state.knowledge?.questions || []).map((question) => ({ value: question.id, label: question.shortTitle || question.title }))]
-          })}
-          ${formField("关联 Connection", "contactId", "select", data.contactId || "", {
-            items: [{ value: "", label: "暂不关联" }, ...state.contacts.map((contact) => ({ value: contact.id, label: contact.name }))]
-          })}
-          ${formField("作品链接", "outputLink", "text", data.outputLink || "", {
-            full: true,
-            placeholder: "原型、文章、报告、主页或作品集链接"
-          })}
-        </div>
-        ${actions}
-      `;
-    }
-
-    if (type === "question") {
-      return `
-        <div class="form-grid">
-          ${formField("知识问题", "title", "text", data.title || "", { full: true, required: true, placeholder: "写成一个可以持续研究、验证和行动的问题" })}
-          ${formField("问题状态", "status", "select", data.status || "exploring", {
-            items: Object.entries(KNOWLEDGE_STATUS).map(([value, meta]) => ({ value, label: meta.label }))
-          })}
-          ${formField("截止日期（可留空）", "deadline", "date", data.deadline || "")}
-          ${formField("当前判断", "judgment", "textarea", data.judgment || "", { full: true, hint: "写下目前最相信、但愿意继续验证的解释。" })}
-          ${formField("下一步验证", "nextAction", "textarea", data.nextAction || "", { full: true, hint: "最好是一个可以在本周内完成、能改变判断的行动。" })}
-          ${formField("当前洞察", "insights", "textarea", (data.insights || []).map((item) => item.text).join("\n"), { full: true, hint: "每行一条洞察；图谱会将其显示为独立节点。" })}
-          ${formField("阶段结果（可留空）", "outcome", "textarea", data.outcome || "", { full: true, hint: "当问题被验证或形成阶段性结论时填写。" })}
-        </div>
-        ${actions}
-      `;
-    }
-
     if (type === "event") {
       const selectedLink = data.linkType && data.linkId ? `${data.linkType}:${data.linkId}` : "self:";
       return `
@@ -3950,57 +2666,6 @@
           ${formField("结束时间", "end", "time", data.end || "11:00", { required: true })}
           ${formField("地点 / 链接", "location", "text", data.location || "", { full: true, placeholder: "例如：线上会议、线下咖啡店" })}
           ${formField("关联到", "link", "select", selectedLink, { items: linkOptions(selectedLink), full: true })}
-        </div>
-        ${actions}
-      `;
-    }
-
-    if (type === "book") {
-      return `
-        <div class="form-grid">
-          ${formField("书名", "title", "text", data.title || "", { required: true, placeholder: "例如：系统之美" })}
-          ${formField("作者", "author", "text", data.author || "", { required: true, placeholder: "作者姓名" })}
-          ${formField("阅读状态", "status", "select", data.status || "reading", {
-            items: [
-              { value: "reading", label: "在读" },
-              { value: "queued", label: "待读" },
-              { value: "finished", label: "读完" }
-            ]
-          })}
-          ${formField("封面色", "color", "select", data.color || "forest", {
-            items: Object.entries(BOOK_COLORS).map(([value, meta]) => ({ value, label: meta.label }))
-          })}
-          ${formField("关联知识问题", "questionId", "select", data.questionId || "", {
-            full: true,
-            items: [{ value: "", label: "暂不关联问题" }, ...(state.knowledge?.questions || []).map((question) => ({ value: question.id, label: question.shortTitle || question.title }))]
-          })}
-          ${formField("总页数", "pages", "number", data.pages || 300, { min: 1, required: true })}
-          ${formField("当前页", "currentPage", "number", data.currentPage || 0, { min: 0 })}
-          ${formField("标签", "tags", "text", (data.tags || []).join("、"), { full: true, placeholder: "用顿号分隔，例如：系统思考、认知" })}
-          ${formField("启发摘录", "quote", "textarea", data.quote || "", { full: true, placeholder: "一句真正击中你的话" })}
-          ${formField("阅读备注", "note", "textarea", data.note || "", { full: true, placeholder: "这本书与当前目标有什么关系？" })}
-        </div>
-        ${actions}
-      `;
-    }
-
-    if (type === "application") {
-      return `
-        <div class="form-grid">
-          ${formField("公司", "company", "text", data.company || "", { required: true, placeholder: "公司或组织名称" })}
-          ${formField("岗位", "role", "text", data.role || "", { required: true, placeholder: "岗位名称" })}
-          ${formField("当前阶段", "stage", "select", data.stage || "saved", {
-            items: Object.entries(STAGE_META).map(([value, meta]) => ({ value, label: meta.label }))
-          })}
-          ${formField("投递日期", "appliedAt", "date", data.appliedAt || today)}
-          ${formField("下一步行动", "nextAction", "text", data.nextAction || "", { full: true, required: true, placeholder: "具体到下一个动作，例如：完成体验报告" })}
-          ${formField("下一步日期", "nextDate", "date", data.nextDate || today)}
-          ${formField("薪资范围", "salary", "text", data.salary || "", { placeholder: "例如：20–30K" })}
-          ${formField("关联联系人", "contactId", "select", data.contactId || "", {
-            full: true,
-            items: [{ value: "", label: "暂不关联" }, ...state.contacts.map((contact) => ({ value: contact.id, label: `${contact.name} · ${contact.company}` }))]
-          })}
-          ${formField("备注", "note", "textarea", data.note || "", { full: true, placeholder: "记录判断、顾虑或值得关注的信号" })}
         </div>
         ${actions}
       `;
@@ -4088,7 +2753,6 @@
         ${formField("职业终点", "careerDestination", "text", data.career?.destination || "")}
         ${formField("个人主页链接", "portfolioLink", "text", data.portfolioLink || "", { full: true, placeholder: "可选，粘贴自己的主页链接" })}
         ${formField("外部关系资料链接", "notionLink", "text", data.notionLink || "", { full: true, placeholder: "可选，粘贴自己的资料链接" })}
-        ${formField("求职进度表链接", "jobTrackerLink", "text", data.jobTrackerLink || "", { full: true, placeholder: "可选，粘贴自己的表格链接" })}
         ${formField("本周主航道", "weeklyFocus", "textarea", data.weeklyFocus || "", { full: true, hint: "可以用换行控制首页大字排版。" })}
         ${formField("个人原则", "motto", "text", data.motto || "", { full: true })}
         ${formField("今日注脚", "quote", "text", data.quote || "", { full: true })}
@@ -4108,20 +2772,6 @@
       .split(/[、,，]/)
       .map((item) => item.trim())
       .filter(Boolean);
-  }
-
-  function updateBookProgress(book) {
-    const pages = Math.max(1, Number(book.pages) || 1);
-    const current = clamp(Number(book.currentPage) || 0, 0, pages);
-    book.currentPage = current;
-    book.progress = Math.round((current / pages) * 100);
-    if (book.progress >= 100) {
-      book.status = "finished";
-      book.progress = 100;
-      book.currentPage = pages;
-    } else if (book.status === "finished") {
-      book.status = "reading";
-    }
   }
 
   function handleFormSubmit(event) {
@@ -4259,33 +2909,6 @@
       saveState(item ? "每周复盘已更新" : "每周整体分已记录");
     }
 
-    if (type === "experiment") {
-      const item = getEntity("experiment", id);
-      const nextExperiment = {
-        ...(item || {}),
-        id: item?.id || uniqueId("experiment"),
-        title: values.title.trim(),
-        stage: values.stage,
-        format: values.format,
-        targetUser: values.targetUser.trim(),
-        problem: values.problem.trim(),
-        evidence: values.evidence.trim(),
-        technologyBoundary: values.technologyBoundary.trim(),
-        valueHypothesis: values.valueHypothesis.trim(),
-        nextAction: values.nextAction.trim(),
-        nextDate: values.nextDate,
-        questionId: values.questionId || "",
-        contactId: values.contactId || "",
-        outputLink: values.outputLink.trim(),
-        createdAt: item?.createdAt || new Date().toISOString()
-      };
-      state.experiments = Array.isArray(state.experiments) ? state.experiments : [];
-      if (item) Object.assign(item, nextExperiment);
-      else state.experiments.push(nextExperiment);
-      careerMode = "lab";
-      saveState(item ? "作品实验已更新" : "新的作品实验已建立");
-    }
-
     if (type === "event") {
       const [linkType, linkId = ""] = String(values.link || "self:").split(":");
       if (values.end && values.start && values.end <= values.start) {
@@ -4308,81 +2931,7 @@
       if (item) Object.assign(item, nextEvent);
       else state.events.push(nextEvent);
       selectedDate = values.date;
-      calendarCursor = firstOfMonth(parseISO(selectedDate));
       saveState(item ? "日程已更新" : "日程已安排");
-    }
-
-    if (type === "book") {
-      const item = getEntity("book", id);
-      const nextBook = {
-        ...(item || {}),
-        id: item?.id || uniqueId("book"),
-        title: values.title.trim(),
-        author: values.author.trim(),
-        status: values.status,
-        color: values.color,
-        questionId: values.questionId || "",
-        pages: Math.max(1, Number(values.pages) || 1),
-        currentPage: values.status === "finished" ? Math.max(1, Number(values.pages) || 1) : Math.max(0, Number(values.currentPage) || 0),
-        tags: tagList(values.tags),
-        quote: values.quote.trim(),
-        note: values.note.trim(),
-        startedAt: item?.startedAt || (values.status === "reading" ? dateToISO(new Date()) : "")
-      };
-      updateBookProgress(nextBook);
-      if (item) Object.assign(item, nextBook);
-      else state.books.push(nextBook);
-      saveState(item ? "书籍已更新" : "书籍已加入书架");
-    }
-
-    if (type === "question") {
-      const item = getEntity("question", id);
-      const insightLines = String(values.insights || "")
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean);
-      const nextQuestion = {
-        ...(item || {}),
-        id: item?.id || uniqueId("question"),
-        title: values.title.trim(),
-        shortTitle: values.title.trim().slice(0, 18),
-        status: values.status,
-        deadline: values.deadline || "",
-        judgment: values.judgment.trim(),
-        nextAction: values.nextAction.trim(),
-        insights: insightLines.map((text, index) => ({
-          id: item?.insights?.[index]?.id || uniqueId("insight"),
-          text,
-          confidence: item?.insights?.[index]?.confidence || "working"
-        })),
-        evidence: item?.evidence || [],
-        outcome: values.outcome.trim()
-      };
-      if (item) Object.assign(item, nextQuestion);
-      else state.knowledge.questions.push(nextQuestion);
-      state.knowledge.activeQuestionId = nextQuestion.id;
-      knowledgeFilter = "all";
-      saveState(item ? "知识问题已更新" : "新的知识问题已建立");
-    }
-
-    if (type === "application") {
-      const item = getEntity("application", id);
-      const nextApp = {
-        ...(item || {}),
-        id: item?.id || uniqueId("app"),
-        company: values.company.trim(),
-        role: values.role.trim(),
-        stage: values.stage,
-        appliedAt: values.appliedAt,
-        nextAction: values.nextAction.trim(),
-        nextDate: values.nextDate,
-        salary: values.salary.trim(),
-        contactId: values.contactId,
-        note: values.note.trim()
-      };
-      if (item) Object.assign(item, nextApp);
-      else state.applications.push(nextApp);
-      saveState(item ? "机会已更新" : "新的职业机会已记录");
     }
 
     if (type === "contact") {
@@ -4428,8 +2977,7 @@
       state.links = {
         ...state.links,
         portfolio: values.portfolioLink.trim(),
-        notion: values.notionLink.trim(),
-        jobTracker: values.jobTrackerLink.trim()
+        notion: values.notionLink.trim()
       };
       state.profile = {
         ...state.profile,
@@ -4506,40 +3054,10 @@
     renderAll();
   }
 
-  function deleteApplication(id) {
-    const app = state.applications.find((item) => item.id === id);
-    if (!app || !window.confirm(`删除「${app.company} · ${app.role}」这条机会记录？`)) return;
-    state.applications = state.applications.filter((item) => item.id !== id);
-    saveState("机会记录已删除");
-    closeOverlays(false);
-    renderAll();
-  }
-
-  function deleteExperiment(id) {
-    const experiment = (state.experiments || []).find((item) => item.id === id);
-    if (!experiment || !window.confirm(`删除作品实验「${experiment.title}」？`)) return;
-    state.experiments = state.experiments.filter((item) => item.id !== id);
-    state.tasks.forEach((task) => {
-      if (task.linkedType === "experiment" && task.linkedId === id) {
-        task.linkedType = "self";
-        task.linkedId = "";
-      }
-    });
-    saveState("作品实验已删除");
-    closeOverlays(false);
-    renderAll();
-  }
-
   function deleteContact(id) {
     const contact = state.contacts.find((item) => item.id === id);
     if (!contact || !window.confirm(`删除 Connection「${contact.name}」？`)) return;
     state.contacts = state.contacts.filter((item) => item.id !== id);
-    state.applications.forEach((app) => {
-      if (app.contactId === id) app.contactId = "";
-    });
-    (state.experiments || []).forEach((experiment) => {
-      if (experiment.contactId === id) experiment.contactId = "";
-    });
     saveState("Connection 已删除");
     closeOverlays(false);
     renderAll();
@@ -4550,40 +3068,6 @@
     if (!event || !window.confirm(`删除日程「${event.title}」？`)) return;
     state.events = state.events.filter((item) => item.id !== id);
     saveState("日程已删除");
-    closeOverlays(false);
-    renderAll();
-  }
-
-  function deleteBook(id) {
-    const book = state.books.find((item) => item.id === id);
-    if (!book || !window.confirm(`从书架删除《${book.title}》？`)) return;
-    state.books = state.books.filter((item) => item.id !== id);
-    state.tasks.forEach((task) => {
-      if (task.linkedType === "reading" && task.linkedId === id) {
-        task.linkedType = "self";
-        task.linkedId = "";
-      }
-    });
-    saveState("书籍已从书架移除");
-    closeOverlays(false);
-    renderAll();
-  }
-
-  function deleteQuestion(id) {
-    const question = state.knowledge.questions.find((item) => item.id === id);
-    if (!question || !window.confirm(`删除知识问题「${question.title}」？相关书籍和行动会被解除关联。`)) return;
-    state.knowledge.questions = state.knowledge.questions.filter((item) => item.id !== id);
-    state.books.forEach((book) => {
-      if (book.questionId === id) book.questionId = "";
-    });
-    state.tasks.forEach((task) => {
-      if (task.questionId === id) task.questionId = "";
-    });
-    (state.experiments || []).forEach((experiment) => {
-      if (experiment.questionId === id) experiment.questionId = "";
-    });
-    state.knowledge.activeQuestionId = state.knowledge.questions[0]?.id || "";
-    saveState("知识问题已删除");
     closeOverlays(false);
     renderAll();
   }
@@ -4600,22 +3084,8 @@
   function deleteEntity(type, id) {
     if (type === "task") deleteTask(id);
     if (type === "event") deleteEvent(id);
-    if (type === "book") deleteBook(id);
-    if (type === "question") deleteQuestion(id);
-    if (type === "experiment") deleteExperiment(id);
     if (type === "dayReview" || type === "weekReview") deleteReview(id);
-    if (type === "application") deleteApplication(id);
     if (type === "contact") deleteContact(id);
-  }
-
-  function advanceBook(id) {
-    const book = state.books.find((item) => item.id === id);
-    if (!book) return;
-    const amount = Math.max(5, Math.round((Number(book.pages) || 300) * 0.05));
-    book.currentPage = clamp((Number(book.currentPage) || 0) + amount, 0, Number(book.pages) || 300);
-    updateBookProgress(book);
-    saveState(book.status === "finished" ? `读完《${book.title}》` : `已前进到第 ${book.currentPage} 页`);
-    renderAll();
   }
 
   function markContacted(id) {
@@ -4631,27 +3101,6 @@
     const contact = state.contacts.find((item) => item.id === id);
     if (!contact?.email) return;
     window.location.href = `mailto:${encodeURIComponent(contact.email)}?subject=${encodeURIComponent("最近怎么样？")}`;
-  }
-
-  function changeApplicationStage(id, stage) {
-    const app = state.applications.find((item) => item.id === id);
-    if (!app || !STAGE_META[stage] || app.stage === stage) return;
-    app.stage = stage;
-    saveState(`机会已移动到「${STAGE_META[stage].label}」`);
-    renderAll();
-  }
-
-  function advanceApplication(id) {
-    const app = state.applications.find((item) => item.id === id);
-    if (!app || app.stage === "closed") return;
-    const stageOrder = ["saved", "applied", "interview", "offer"];
-    const currentIndex = stageOrder.indexOf(app.stage);
-    const nextStage = stageOrder[Math.min(currentIndex + 1, stageOrder.length - 1)];
-    if (nextStage === app.stage) {
-      showToast("这个机会已经在最终阶段");
-      return;
-    }
-    changeApplicationStage(id, nextStage);
   }
 
   function handleClick(event) {
@@ -4698,47 +3147,6 @@
       return;
     }
 
-    if (event.target.closest("[data-open-knowledge-atlas]")) {
-      event.preventDefault();
-      openKnowledgeAtlas();
-      return;
-    }
-
-    if (event.target.closest("[data-close-knowledge-atlas]") || event.target.matches("#knowledge-atlas-overlay")) {
-      event.preventDefault();
-      closeKnowledgeAtlas();
-      return;
-    }
-
-    const knowledgeQuestionButton = event.target.closest("[data-knowledge-question]");
-    if (knowledgeQuestionButton) {
-      state.knowledge.activeQuestionId = knowledgeQuestionButton.dataset.knowledgeQuestion;
-      renderKnowledge();
-      return;
-    }
-
-    const knowledgeEditButton = event.target.closest("#knowledge-edit, [data-knowledge-edit]");
-    if (knowledgeEditButton) {
-      openEntityForm("question", knowledgeEditButton.dataset.questionId || knowledgeEditButton.dataset.knowledgeEdit);
-      return;
-    }
-
-    const knowledgeEntity = event.target.closest("[data-knowledge-entity]");
-    if (knowledgeEntity) {
-      const entityType = knowledgeEntity.dataset.knowledgeEntity;
-      const entityId = knowledgeEntity.dataset.knowledgeId;
-      if (["book", "task", "application", "question"].includes(entityType) && entityId) {
-        openEntityForm(entityType, entityId);
-        return;
-      }
-    }
-
-    const knowledgeView = event.target.closest("[data-knowledge-view]");
-    if (knowledgeView) {
-      navigate(knowledgeView.dataset.knowledgeView);
-      return;
-    }
-
     const closeButton = event.target.closest("[data-close-overlays]");
     if (closeButton) {
       closeOverlays();
@@ -4750,32 +3158,12 @@
       return;
     }
 
-    if (event.target.closest(".experiment-links a")) {
-      return;
-    }
-
-    const careerModeButton = event.target.closest("[data-career-mode]");
-    if (careerModeButton) {
-      careerMode = careerModeButton.dataset.careerMode;
-      renderCareer();
-      return;
-    }
-
     const openFormButton = event.target.closest("[data-open-form]");
     if (openFormButton) {
       event.preventDefault();
       event.stopPropagation();
       const type = openFormButton.dataset.openForm;
       const preset = {};
-      if (openFormButton.dataset.presetStage) preset.stage = openFormButton.dataset.presetStage;
-      if (openFormButton.dataset.questionPreset) preset.questionId = openFormButton.dataset.questionPreset;
-      if (openFormButton.dataset.experimentPreset) {
-        preset.growthTrack = "output";
-        preset.project = "work";
-        preset.topic = "project";
-        preset.linkedType = "experiment";
-        preset.linkedId = openFormButton.dataset.experimentPreset;
-      }
       closeOverlays(false);
       window.setTimeout(() => openEntityForm(type, null, preset), 30);
       return;
@@ -4850,14 +3238,6 @@
       return;
     }
 
-    const experimentEdit = event.target.closest("[data-experiment-edit]");
-    if (experimentEdit) {
-      event.preventDefault();
-      event.stopPropagation();
-      openEntityForm("experiment", experimentEdit.dataset.experimentEdit);
-      return;
-    }
-
     const taskDelete = event.target.closest("[data-task-delete]");
     if (taskDelete) {
       event.preventDefault();
@@ -4872,37 +3252,6 @@
       const type = deleteEntityButton.dataset.deleteEntity;
       const id = document.getElementById("entity-form").dataset.id;
       deleteEntity(type, id);
-      return;
-    }
-
-    const bookAdvance = event.target.closest("[data-book-advance]");
-    if (bookAdvance) {
-      event.preventDefault();
-      event.stopPropagation();
-      advanceBook(bookAdvance.dataset.bookAdvance);
-      return;
-    }
-
-    const bookEdit = event.target.closest("[data-book-edit]");
-    if (bookEdit) {
-      event.preventDefault();
-      openEntityForm("book", bookEdit.dataset.bookEdit);
-      return;
-    }
-
-    const appAdvance = event.target.closest("[data-app-advance]");
-    if (appAdvance) {
-      event.preventDefault();
-      event.stopPropagation();
-      advanceApplication(appAdvance.dataset.appAdvance);
-      return;
-    }
-
-    const appEdit = event.target.closest("[data-app-edit]");
-    if (appEdit) {
-      event.preventDefault();
-      event.stopPropagation();
-      openEntityForm("application", appEdit.dataset.appEdit);
       return;
     }
 
@@ -4934,13 +3283,6 @@
     if (openEdit) {
       event.preventDefault();
       openEntityForm(openEdit.dataset.openEdit, openEdit.dataset.editId);
-      return;
-    }
-
-    const calendarDay = event.target.closest("[data-calendar-date]");
-    if (calendarDay) {
-      selectedDate = calendarDay.dataset.calendarDate;
-      renderCalendar();
       return;
     }
 
@@ -4977,11 +3319,6 @@
 
   function closeMobileMenu() {
     document.body.classList.remove("is-menu-open");
-  }
-
-  function changeCalendarMonth(amount) {
-    calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + amount, 1);
-    renderCalendar();
   }
 
   function attachEvents() {
@@ -5039,39 +3376,7 @@
             topicField.setAttribute("value", defaults.topic);
           }
         }
-        const linkSelect = document.getElementById("field-link");
-        if (!linkSelect) return;
-        linkSelect.innerHTML = taskLinkOptions(event.target.value)
-          .map((option) => `<option value="${escapeHTML(option.value)}">${escapeHTML(option.label)}</option>`)
-          .join("");
-        linkSelect.value = "self:";
       }
-    });
-
-    document.getElementById("task-filters").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-task-filter]");
-      if (!button) return;
-      taskFilter = button.dataset.taskFilter;
-      renderTasks();
-    });
-
-    document.getElementById("task-density-toggle").addEventListener("click", () => {
-      taskCompact = !taskCompact;
-      renderTasks();
-    });
-
-    document.getElementById("book-filters").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-book-filter]");
-      if (!button) return;
-      bookFilter = button.dataset.bookFilter;
-      renderReading();
-    });
-
-    document.getElementById("knowledge-filters").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-knowledge-filter]");
-      if (!button) return;
-      knowledgeFilter = button.dataset.knowledgeFilter;
-      renderKnowledge();
     });
 
     document.getElementById("contact-filters").addEventListener("click", (event) => {
@@ -5084,15 +3389,6 @@
     document.getElementById("contact-search").addEventListener("input", (event) => {
       contactQuery = event.target.value;
       renderPeople();
-    });
-
-    document.getElementById("calendar-prev").addEventListener("click", () => changeCalendarMonth(-1));
-    document.getElementById("calendar-next").addEventListener("click", () => changeCalendarMonth(1));
-    document.getElementById("calendar-today").addEventListener("click", () => {
-      const today = startOfDay(new Date());
-      calendarCursor = firstOfMonth(today);
-      selectedDate = dateToISO(today);
-      renderCalendar();
     });
 
     document.getElementById("week-prev").addEventListener("click", () => {
@@ -5162,33 +3458,6 @@
     document.getElementById("search-trigger").addEventListener("click", openSearch);
     document.getElementById("global-search-input").addEventListener("input", (event) => renderSearchResults(event.target.value));
 
-    document.getElementById("career-pipeline").addEventListener("dragstart", (event) => {
-      const card = event.target.closest(".opportunity-card");
-      if (!card) return;
-      event.dataTransfer.setData("text/plain", card.dataset.appId);
-      event.dataTransfer.effectAllowed = "move";
-      card.classList.add("is-dragging");
-    });
-    document.getElementById("career-pipeline").addEventListener("dragend", (event) => {
-      event.target.closest(".opportunity-card")?.classList.remove("is-dragging");
-      document.querySelectorAll(".pipeline-column.is-dragover").forEach((column) => column.classList.remove("is-dragover"));
-    });
-    document.getElementById("career-pipeline").addEventListener("dragover", (event) => {
-      const column = event.target.closest(".pipeline-column");
-      if (!column) return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = "move";
-      document.querySelectorAll(".pipeline-column.is-dragover").forEach((item) => item.classList.toggle("is-dragover", item === column));
-    });
-    document.getElementById("career-pipeline").addEventListener("drop", (event) => {
-      const column = event.target.closest(".pipeline-column");
-      if (!column) return;
-      event.preventDefault();
-      const id = event.dataTransfer.getData("text/plain");
-      column.classList.remove("is-dragover");
-      changeApplicationStage(id, column.dataset.stage);
-    });
-
     document.getElementById("export-data").addEventListener("click", exportData);
     document.getElementById("import-data").addEventListener("click", () => document.getElementById("import-file").click());
     document.getElementById("import-file").addEventListener("change", importData);
@@ -5202,10 +3471,6 @@
         return;
       }
       if (event.key === "Escape") {
-        if (document.getElementById("knowledge-atlas-overlay")?.classList.contains("is-open")) {
-          closeKnowledgeAtlas();
-          return;
-        }
         const weeklyRecordsOpen = document.getElementById("weekly-records-overlay").classList.contains("is-open");
         const entityModalOpen = document.getElementById("modal-overlay").classList.contains("is-open");
         if (weeklyRecordsOpen && !entityModalOpen) {
@@ -5288,7 +3553,6 @@
     state = buildDefaultState();
     saveState("已恢复演示数据");
     selectedDate = dateToISO(new Date());
-    calendarCursor = firstOfMonth(new Date());
     renderAll();
   }
 
@@ -5305,9 +3569,6 @@
       queueServerSave(0);
     }
     renderAll();
-    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-      refreshKnowledgeAtlasMeta();
-    }
     if (window.location.hash !== `#/${activeView}`) {
       history.replaceState(null, "", `#/${activeView}`);
     }

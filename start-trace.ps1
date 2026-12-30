@@ -15,14 +15,20 @@ if ($task) {
 $listener = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
 
 if (-not $listener) {
-    $python = Get-Command python.exe -ErrorAction SilentlyContinue
-    if (-not $python) {
-        Write-Error "Python is not installed or not available in PATH."
-        exit 1
+    $embeddedPython = Join-Path $root "runtime\python.exe"
+    if (Test-Path -LiteralPath $embeddedPython) {
+        $pythonSource = $embeddedPython
+    } else {
+        $python = Get-Command python.exe -ErrorAction SilentlyContinue
+        if (-not $python) {
+            Write-Error "Python is not installed or not available in PATH."
+            exit 1
+        }
+        $pythonSource = $python.Source
     }
 
     Start-Process `
-        -FilePath $python.Source `
+        -FilePath $pythonSource `
         -ArgumentList @("server.py", "--host", "0.0.0.0", "--port", $port) `
         -WorkingDirectory $root `
         -WindowStyle Hidden

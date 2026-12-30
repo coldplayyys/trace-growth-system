@@ -172,23 +172,13 @@
           <svg><use href="#i-calendar"></use></svg>
           <span>本周计划</span>
         </button>
-        <button class="nav-item" data-view="reading">
-          <span class="nav-index">03</span>
-          <svg><use href="#i-book"></use></svg>
-          <span>知明行笃</span>
-        </button>
-        <button class="nav-item" data-view="career">
-          <span class="nav-index">04</span>
-          <svg><use href="#i-briefcase"></use></svg>
-          <span>求是创新</span>
-        </button>
         <button class="nav-item" data-view="people">
-          <span class="nav-index">05</span>
+          <span class="nav-index">03</span>
           <svg><use href="#i-people"></use></svg>
           <span>Connection</span>
         </button>
         <button class="nav-item" data-view="profile">
-          <span class="nav-index">06</span>
+          <span class="nav-index">04</span>
           <svg><use href="#i-profile"></use></svg>
           <span>个人档案</span>
         </button>
@@ -419,230 +409,10 @@
           </div>
         </section>
 
-        <section class="view" data-panel="tasks">
-          <div class="page-heading reveal">
-            <div>
-              <p class="eyebrow">ACTION BOARD / 02</p>
-              <h1>把想做的事，<br><em>变成完成的事。</em></h1>
-            </div>
-            <button class="primary-button" data-open-form="task">
-              <svg><use href="#i-plus"></use></svg>
-              新建行动
-            </button>
-          </div>
-          <div id="task-metrics" class="metric-strip reveal" style="--delay: 70ms"></div>
-          <div class="task-toolbar reveal" style="--delay: 110ms">
-            <div class="segmented-control" id="task-filters">
-              <button class="is-active" data-task-filter="open">进行中</button>
-              <button data-task-filter="today">今天</button>
-              <button data-task-filter="done">已完成</button>
-              <button data-task-filter="all">全部</button>
-            </div>
-            <div class="toolbar-right">
-              <span id="task-filter-count">7 项行动</span>
-              <button class="icon-button" id="task-density-toggle" aria-label="切换紧凑视图">
-                <svg><use href="#i-more"></use></svg>
-              </button>
-            </div>
-          </div>
-          <div id="task-board" class="task-board reveal" style="--delay: 150ms"></div>
-        </section>
-
-        <section class="view" data-panel="calendar">
-          <div class="page-heading calendar-heading reveal">
-            <div>
-              <p class="eyebrow">TIME MAP / 03</p>
-              <h1>给时间一个<br><em>清晰的形状。</em></h1>
-            </div>
-            <button class="primary-button" data-open-form="event">
-              <svg><use href="#i-plus"></use></svg>
-              安排日程
-            </button>
-          </div>
-          <div class="calendar-layout reveal" style="--delay: 80ms">
-            <section class="calendar-board">
-              <div class="calendar-toolbar">
-                <div>
-                  <span class="section-kicker">MONTH VIEW</span>
-                  <h2 id="calendar-title">2026 年 11 月</h2>
-                </div>
-                <div class="calendar-controls">
-                  <button id="calendar-today" class="tiny-button">回到今天</button>
-                  <button id="calendar-prev" class="icon-button" aria-label="上个月"><svg><use href="#i-chevron-left"></use></svg></button>
-                  <button id="calendar-next" class="icon-button" aria-label="下个月"><svg><use href="#i-chevron-right"></use></svg></button>
-                </div>
-              </div>
-              <div class="weekday-row" aria-hidden="true">
-                <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
-              </div>
-              <div id="calendar-grid" class="calendar-grid"></div>
-              <div class="calendar-legend">
-                <span><i class="legend-dot task"></i>行动</span>
-                <span><i class="legend-dot event"></i>日程</span>
-                <span><i class="legend-dot career"></i>求职节点</span>
-                <span><i class="legend-dot people"></i>联系提醒</span>
-              </div>
-            </section>
-            <aside class="day-agenda">
-              <div class="agenda-date-card">
-                <span id="selected-weekday">SATURDAY</span>
-                <strong id="selected-day-number">21</strong>
-                <p id="selected-date-label">2026 年 11 月</p>
-              </div>
-              <div class="agenda-summary">
-                <div>
-                  <strong id="selected-item-count">0</strong>
-                  <span>项安排</span>
-                </div>
-                <button class="small-add" data-open-form="event">
-                  <svg><use href="#i-plus"></use></svg>
-                  添加
-                </button>
-              </div>
-              <div id="selected-day-agenda" class="day-agenda-list"></div>
-            </aside>
-          </div>
-        </section>
-
-        <section class="view" data-panel="reading">
-          <div class="page-heading reveal">
-            <div>
-              <p class="eyebrow">READING / 03</p>
-              <h1>知明行笃</h1>
-            </div>
-            <div class="week-heading-actions">
-              <span id="reading-notion-link" hidden></span>
-              <button class="primary-button" data-open-form="question">
-                <svg><use href="#i-plus"></use></svg>
-                新建问题
-              </button>
-            </div>
-          </div>
-          <section class="knowledge-workbench reveal" style="--delay: 50ms">
-            <div class="knowledge-toolbar">
-              <h2>研究问题</h2>
-              <div class="segmented-control" id="knowledge-filters">
-                <button class="is-active" data-knowledge-filter="all">全部问题</button>
-                <button data-knowledge-filter="exploring">探索中</button>
-                <button data-knowledge-filter="judging">形成判断</button>
-                <button data-knowledge-filter="actioning">行动中</button>
-                <button data-knowledge-filter="verified">已验证</button>
-              </div>
-            </div>
-            
-            <div id="knowledge-question-tabs" class="knowledge-question-tabs"></div>
-            <div class="knowledge-layout">
-              <section class="knowledge-graph-panel">
-                <div class="knowledge-graph-head">
-                  <div>
-                    <span id="knowledge-question-index" class="section-kicker">QUESTION / 01</span>
-                    <h3 id="knowledge-question-title">如何把用户洞察转成产品判断？</h3>
-                  </div>
-                  <button id="knowledge-edit" class="round-link" aria-label="编辑当前问题">
-                    <svg><use href="#i-arrow-up-right"></use></svg>
-                  </button>
-                </div>
-                <div id="knowledge-graph-canvas" class="knowledge-graph-canvas"></div>
-                <div class="knowledge-legend">
-                  <span><i class="knowledge-dot evidence"></i>证据</span>
-                  <span><i class="knowledge-dot insight"></i>洞察</span>
-                  <span><i class="knowledge-dot action"></i>行动</span>
-                  <span><i class="knowledge-dot result"></i>结果</span>
-                </div>
-              </section>
-              <aside id="knowledge-detail" class="knowledge-detail-panel"></aside>
-            </div>
-          </section>
-          <div id="reading-metrics" class="reading-metrics reveal" style="--delay: 70ms"></div>
-          <div class="reading-layout reveal" style="--delay: 120ms">
-            <section class="currently-reading">
-              <div class="panel-heading">
-                <h2>正在阅读</h2>
-                <span id="reading-year-label" class="edition">2026 READING LOG</span>
-              </div>
-              <div id="current-books" class="book-spotlight-grid"></div>
-            </section>
-            <aside class="reading-note-card">
-              <div class="note-number">N° 07</div>
-              <span>最近摘录</span>
-              <blockquote id="reading-quote-large">“真正的改变，不在于一次做得更多，而在于让正确的动作变得更容易重复。”</blockquote>
-              <p id="reading-quote-source">— 《掌控习惯》</p>
-              <button class="text-link" data-open-form="book">记录下一段 <svg><use href="#i-arrow-right"></use></svg></button>
-            </aside>
-          </div>
-          <div class="shelf-heading reveal" style="--delay: 160ms">
-            <h2>我的书架</h2>
-            <div class="shelf-heading-actions">
-              <div class="segmented-control" id="book-filters">
-                <button class="is-active" data-book-filter="all">全部</button>
-                <button data-book-filter="reading">在读</button>
-                <button data-book-filter="finished">读完</button>
-                <button data-book-filter="queued">待读</button>
-              </div>
-              <button class="primary-button shelf-add-button" data-open-form="book">
-                <svg><use href="#i-plus"></use></svg>
-                新增书籍
-              </button>
-            </div>
-          </div>
-          <div id="book-shelf" class="book-shelf reveal" style="--delay: 200ms"></div>
-        </section>
-
-        <section class="view" data-panel="career">
-          <div class="page-heading reveal">
-            <div>
-              <p class="eyebrow">CAREER / 04</p>
-              <h1>求是创新</h1>
-            </div>
-            <div class="week-heading-actions">
-              <button class="primary-button" data-open-form="experiment">
-                <svg><use href="#i-plus"></use></svg>
-                新建作品实验
-              </button>
-              <button class="secondary-button" data-open-form="application">
-                <svg><use href="#i-briefcase"></use></svg>
-                记录机会
-              </button>
-            </div>
-          </div>
-          <div class="career-mode-tabs reveal" style="--delay: 40ms">
-            <button class="is-active" data-career-mode="lab">作品实验</button>
-            <button data-career-mode="jobs">职业机会 <span id="job-count-badge">96</span></button>
-          </div>
-          <section class="career-mode-panel is-active" data-career-panel="lab">
-            <div class="experiment-loop reveal" style="--delay: 70ms">
-              <div><span>01 / 求是</span><strong>观察与问题</strong></div>
-              <i></i>
-              <div><span>02 / 明界</span><strong>技术边界</strong></div>
-              <i></i>
-              <div><span>03 / 创新</span><strong>产品形态</strong></div>
-              <i></i>
-              <div><span>04 / 验证</span><strong>用户价值</strong></div>
-              <i></i>
-              <div><span>05 / 造福</span><strong>作品输出</strong></div>
-            </div>
-            <div id="experiment-metrics" class="experiment-metrics reveal" style="--delay: 100ms"></div>
-            <div class="experiment-heading reveal" style="--delay: 120ms">
-              <h2>作品实验</h2>
-              <button class="secondary-button" data-open-form="experiment">新建实验</button>
-            </div>
-            <div id="experiment-grid" class="experiment-grid reveal" style="--delay: 150ms"></div>
-          </section>
-          <section class="career-mode-panel" data-career-panel="jobs" hidden>
-            
-            <div id="career-summary" class="career-summary reveal" style="--delay: 70ms"></div>
-            <div class="pipeline-heading reveal" style="--delay: 110ms">
-              <h2>机会进度</h2>
-            </div>
-            <div id="career-pipeline" class="career-pipeline reveal" style="--delay: 150ms"></div>
-            <section id="closed-applications" class="closed-applications reveal" style="--delay: 190ms"></section>
-          </section>
-        </section>
-
         <section class="view" data-panel="people">
           <div class="page-heading reveal">
             <div>
-              <p class="eyebrow">CONNECTION NETWORK / 06</p>
+              <p class="eyebrow">CONNECTION NETWORK / 03</p>
               <h1>Connection<br><em>看见彼此的需求与价值。</em></h1>
             </div>
             <button class="primary-button" data-open-form="contact">
@@ -699,7 +469,7 @@
             <div class="profile-ident">
               <span id="profile-avatar-large" class="avatar avatar-hero">林</span>
               <div>
-                <p class="eyebrow light">PERSONAL ARCHIVE / 07 <span id="profile-english" class="profile-english">ALEX LIN</span></p>
+              <p class="eyebrow light">PERSONAL ARCHIVE / 04 <span id="profile-english" class="profile-english">ALEX LIN</span></p>
                 <h1 id="profile-name-large">林知远</h1>
                 <p id="profile-role-large">产品学习者 · 研究型创作者</p>
               </div>
@@ -736,7 +506,7 @@
               <div class="profile-stat"><span>系统运行</span><strong id="profile-days">0</strong><small>天</small></div>
               <div class="profile-stat"><span>完成行动</span><strong id="profile-completed">0</strong><small>项</small></div>
               <div class="profile-stat"><span>建立连接</span><strong id="profile-contacts">0</strong><small>人</small></div>
-              <div class="profile-stat"><span>作品实验</span><strong id="profile-experiments">0</strong><small>个</small></div>
+              <div class="profile-stat"><span>本周完成</span><strong id="profile-experiments">0</strong><small>项</small></div>
             </aside>
           </div>
 
@@ -787,55 +557,7 @@
                 </div>
                 <svg><use href="#i-arrow-up-right"></use></svg>
               </a>
-              <a id="job-tracker-profile-link" class="profile-resource-card resource-tracker is-disabled" href="#" aria-disabled="true">
-                <span class="resource-index">03</span>
-                <div>
-                  <small>EXTERNAL SHEET</small>
-                  <h3>求职进度表</h3>
-                  <p>可选：连接自己的求职记录。</p>
-                </div>
-                <svg><use href="#i-arrow-up-right"></use></svg>
-              </a>
             </div>
-          </section>
-
-          <section class="career-route-section reveal" style="--delay: 130ms">
-            <div class="section-heading-row">
-              <div>
-                <span class="section-kicker">求是创新</span>
-                <h2>职业航道</h2>
-              </div>
-            </div>
-            <div class="career-route-panel">
-              <div class="route-step route-entry">
-                <span>STEP 01 / ENTRY</span>
-                <strong id="career-entry-label">用户研究</strong>
-                <p id="career-entry-desc">通过访谈、观察与数据理解真实问题。</p>
-              </div>
-              <div class="route-bridge" aria-hidden="true">
-                <span>d</span><i></i><small>能力迁移</small>
-              </div>
-              <div class="route-step route-destination">
-                <span>STEP 02 / DESTINATION</span>
-                <strong id="career-destination-label">产品经理</strong>
-                <p id="career-destination-desc">把研究洞察转译为产品结构、优先级与业务结果。</p>
-              </div>
-            </div>
-            <div class="long-term-coordinate">
-              <div>
-                <span>长期坐标</span>
-                <strong id="career-city-horizon">未来一年</strong>
-              </div>
-              <div>
-                <span>生活城市</span>
-                <strong id="career-life-base">示例城市</strong>
-              </div>
-              <div>
-                <span>工作城市</span>
-                <strong id="career-work-cities">远程 / 本地</strong>
-              </div>
-            </div>
-            <div id="career-capability-track" class="career-capability-track"></div>
           </section>
 
           <section class="evidence-archive-section reveal" style="--delay: 150ms">
@@ -905,15 +627,15 @@
                 <strong id="map-name">林知远</strong>
                 <small>成长主线</small>
               </div>
-              <button class="map-node node-reading" data-view="reading">
-                <svg><use href="#i-book"></use></svg>
-                <span>阅读</span>
-                <strong id="map-reading-count">4 本</strong>
+              <button class="map-node node-overview" data-view="overview">
+                <svg><use href="#i-overview"></use></svg>
+                <span>今日总览</span>
+                <strong id="map-overview-count">0 项今日</strong>
               </button>
-              <button class="map-node node-career" data-view="career">
-                <svg><use href="#i-briefcase"></use></svg>
-                <span>求是创新</span>
-                <strong id="map-career-count">4 个机会</strong>
+              <button class="map-node node-week" data-view="week">
+                <svg><use href="#i-calendar"></use></svg>
+                <span>本周计划</span>
+                <strong id="map-week-count">0 项本周</strong>
               </button>
               <button class="map-node node-people" data-view="people">
                 <svg><use href="#i-people"></use></svg>
@@ -963,8 +685,6 @@
   <nav id="mobile-dock" class="mobile-dock" aria-label="手机快捷导航">
     <button class="is-active" data-view="overview"><svg><use href="#i-overview"></use></svg><span>今日</span></button>
     <button data-view="week"><svg><use href="#i-calendar"></use></svg><span>本周</span></button>
-    <button data-view="reading"><svg><use href="#i-book"></use></svg><span>知明</span></button>
-    <button data-view="career"><svg><use href="#i-briefcase"></use></svg><span>求是</span></button>
     <button data-view="people"><svg><use href="#i-people"></use></svg><span>Connection</span></button>
     <button data-view="profile"><svg><use href="#i-profile"></use></svg><span>档案</span></button>
   </nav>
@@ -1012,8 +732,6 @@
         </button>
         <button data-open-form="task"><span class="quick-icon task"><svg><use href="#i-task"></use></svg></span><strong>行动</strong><small>下一件要完成的事</small></button>
         <button data-open-form="event"><span class="quick-icon event"><svg><use href="#i-calendar"></use></svg></span><strong>日程</strong><small>给时间预留一个位置</small></button>
-        <button data-open-form="book"><span class="quick-icon book"><svg><use href="#i-book"></use></svg></span><strong>书籍</strong><small>加入知识证据</small></button>
-        <button data-open-form="application"><span class="quick-icon career"><svg><use href="#i-briefcase"></use></svg></span><strong>机会</strong><small>记录职业新可能</small></button>
         <button data-open-form="contact"><span class="quick-icon people"><svg><use href="#i-people"></use></svg></span><strong>Connection</strong><small>把姓名变成价值互补的关系</small></button>
         <button data-open-profile-edit><span class="quick-icon profile"><svg><use href="#i-profile"></use></svg></span><strong>个人信息</strong><small>更新你的当前状态</small></button>
       </div>
