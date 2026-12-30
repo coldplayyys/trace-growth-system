@@ -37,7 +37,6 @@ jobs:
           $ErrorActionPreference = "Stop"
           node --check app.js
           python -m py_compile server.py
-          python tools/generate_icons.py
           if (-not (Test-Path -LiteralPath "trace.ico")) {
             throw "trace.ico was not generated"
           }
