@@ -10796,6 +10796,140 @@ body.is-atlas-open {
   font-size: 10px;
 }
 
+.week-record-reward {
+  margin-top: 13px;
+  padding: 10px 11px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(23, 63, 54, 0.14);
+  border-radius: 10px;
+}
+
+.week-record-reward > div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.week-record-reward span {
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.week-record-reward strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.week-record-reward small {
+  display: block;
+  margin-top: 5px;
+  color: rgba(25, 34, 31, 0.54);
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.week-record-reward.is-unlocked {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(63, 112, 96, 0.34);
+  box-shadow: 0 5px 14px rgba(16, 47, 41, 0.07);
+}
+
+.week-record-reward.is-claimed small {
+  color: var(--forest);
+}
+
+.week-quick-add {
+  display: flex;
+  min-width: min(290px, 100%);
+  align-items: center;
+  margin-top: 7px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.week-quick-add:focus-within {
+  background: #ffffff;
+  border-color: var(--forest-soft);
+  box-shadow: 0 0 0 3px rgba(23, 63, 54, 0.05);
+}
+
+.week-quick-add input {
+  min-width: 0;
+  flex: 1;
+  height: 31px;
+  padding: 0 9px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 11px;
+}
+
+.week-quick-add input::placeholder {
+  color: rgba(23, 33, 31, 0.34);
+}
+
+.week-quick-add button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--forest);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--line);
+}
+
+.week-quick-add button:hover {
+  background: #eef5f1;
+}
+
+.week-quick-add svg {
+  width: 12px;
+  height: 12px;
+}
+
+.priority-badge {
+  display: inline-flex;
+  height: 15px;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-right: 5px;
+  padding: 0 4px;
+  color: var(--priority-color);
+  background: var(--priority-bg);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  transform: translateY(-1px);
+}
+
+.priority-p0 {
+  --priority-color: #b7422c;
+  --priority-bg: rgba(223, 101, 69, .14);
+}
+
+.priority-p1 {
+  --priority-color: #3f7060;
+  --priority-bg: rgba(63, 112, 96, .12);
+}
+
+.priority-p2 {
+  --priority-color: #6d6257;
+  --priority-bg: rgba(109, 98, 87, .12);
+}
+
 @media (max-width: 1340px) {
   .week-planner-layout {
     grid-template-columns: 1fr;
@@ -13311,6 +13445,34 @@ body.is-week-records-open {
   font-size: 9px;
 }
 
+.weekly-record-week-priority {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+}
+
+.weekly-record-week-priority b {
+  overflow: hidden;
+  color: var(--forest);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weekly-record-week-priority em {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  color: rgba(25, 34, 31, 0.58);
+  background: rgba(23, 63, 54, 0.07);
+  border-radius: 99px;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 650;
+}
+
 .weekly-record-week-bar {
   display: block;
   height: 4px;
@@ -13481,6 +13643,162 @@ body.is-week-records-open {
   color: var(--ink-soft);
   font-size: 9px;
   font-weight: 500;
+}
+
+.weekly-record-reward {
+  margin-top: 11px;
+  padding: 16px 18px;
+  background:
+    linear-gradient(145deg, rgba(215, 231, 124, .17), #ffffff 67%);
+  border: 1px solid rgba(23, 63, 54, 0.11);
+  border-radius: 12px;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.weekly-record-reward > header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.weekly-record-reward > header span {
+  color: var(--forest-soft);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.weekly-record-reward > header strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.weekly-record-reward > header em {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  color: rgba(25, 34, 31, 0.58);
+  background: rgba(23, 63, 54, 0.06);
+  border-radius: 99px;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 650;
+}
+
+.weekly-record-reward.is-unlocked {
+  border-color: rgba(63, 112, 96, 0.32);
+  box-shadow: 0 9px 24px rgba(16, 47, 41, 0.08);
+}
+
+.weekly-record-reward.is-unlocked > header em {
+  color: #ffffff;
+  background: var(--forest);
+}
+
+.weekly-record-reward.is-claimed {
+  background: linear-gradient(145deg, #eaf5f0, #ffffff 71%);
+  border-color: rgba(63, 112, 96, 0.22);
+}
+
+.weekly-record-reward.is-claimed > header em {
+  color: var(--forest);
+  background: #dcefe7;
+}
+
+.weekly-record-reward > p {
+  margin: 9px 0 0;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+
+.weekly-record-reward > p.is-empty {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.weekly-record-reward-rule {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  margin-top: 11px;
+}
+
+.weekly-record-reward-rule span {
+  flex: 0 0 auto;
+  color: var(--ink-soft);
+  font-size: 9px;
+}
+
+.weekly-record-reward-rule strong {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.weekly-record-reward-progress {
+  height: 5px;
+  margin-top: 9px;
+  overflow: hidden;
+  background: rgba(23, 33, 31, 0.08);
+  border-radius: 99px;
+}
+
+.weekly-record-reward-progress i {
+  display: block;
+  width: var(--reward-progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, #d7e77c, var(--forest));
+  border-radius: inherit;
+}
+
+.weekly-record-reward-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 13px;
+}
+
+.weekly-record-reward-edit,
+.weekly-record-reward-claim {
+  display: inline-flex;
+  min-height: 31px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 600;
+  transition: transform 150ms var(--ease), background 150ms ease, opacity 150ms ease;
+}
+
+.weekly-record-reward-edit {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line-dark);
+}
+
+.weekly-record-reward-edit:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.weekly-record-reward-claim {
+  color: #ffffff;
+  background: var(--forest);
+}
+
+.weekly-record-reward-claim:hover:not(:disabled) {
+  background: var(--forest-soft);
+  transform: translateY(-1px);
+}
+
+.weekly-record-reward-claim:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
 }
 
 .weekly-record-reflection {

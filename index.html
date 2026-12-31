@@ -360,6 +360,10 @@
               <button id="week-prev" class="icon-button" aria-label="上一周"><svg><use href="#i-chevron-left"></use></svg></button>
               <div>
                 <strong id="week-range-title">11.16 — 11.22</strong>
+                <form id="week-quick-add-form" class="week-quick-add">
+                  <input id="week-quick-add-input" type="text" placeholder="快速添加：写周报 周三 14:00 P0" aria-label="快速添加计划事项">
+                  <button type="submit" aria-label="添加计划事项"><svg><use href="#i-plus"></use></svg></button>
+                </form>
               </div>
               <button id="week-next" class="icon-button" aria-label="下一周"><svg><use href="#i-chevron-right"></use></svg></button>
               <button id="week-today" class="tiny-button">回到本周</button>
@@ -398,9 +402,11 @@
                 <div id="week-record-spark" class="week-record-spark" aria-label="近几周完成率"></div>
                 <div class="week-review-stats">
                   <span>已完成 <b id="week-record-done">--</b></span>
+                  <span>P0 <b id="week-record-p0">--</b></span>
                   <span>已评分 <b id="week-record-rated">--</b></span>
                   <span>日均 <b id="week-record-average">--</b></span>
                 </div>
+                <div id="week-record-reward" class="week-record-reward" aria-live="polite"></div>
                 <button class="week-review-button" data-open-week-records>
                   查看每周记录 <svg><use href="#i-arrow-right"></use></svg>
                 </button>

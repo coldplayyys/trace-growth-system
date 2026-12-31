@@ -135,6 +135,43 @@
     people: "life"
   };
 
+  const TASK_PRIORITIES = {
+    p0: { key: "p0", label: "P0", title: "必须完成", rank: 0, color: "#b7422c", bg: "rgba(223, 101, 69, .14)" },
+    p1: { key: "p1", label: "P1", title: "应该完成", rank: 1, color: "#3f7060", bg: "rgba(63, 112, 96, .12)" },
+    p2: { key: "p2", label: "P2", title: "可延后", rank: 2, color: "#6d6257", bg: "rgba(109, 98, 87, .12)" }
+  };
+
+  const LEGACY_PRIORITY_MAP = { high: "p0", medium: "p1", low: "p2" };
+
+  function normalizeTaskPriority(value) {
+    const key = String(value || "").toLowerCase().replace(/\s+/g, "");
+    return TASK_PRIORITIES[key] ? key : (LEGACY_PRIORITY_MAP[key] || "p1");
+  }
+
+  function taskPriorityMeta(task) {
+    return TASK_PRIORITIES[normalizeTaskPriority(task?.priority)];
+  }
+
+  function taskPriorityBadge(task) {
+    const meta = taskPriorityMeta(task);
+    return `<span class="priority-badge priority-${meta.key}" title="${meta.title}">${meta.label}</span>`;
+  }
+
+  function normalizeWeeklyRewards(value) {
+    const source = value && typeof value === "object" ? value : {};
+    return Object.entries(source).reduce((rewards, [rawDate, rawReward]) => {
+      const date = String(rawDate || "").slice(0, 10);
+      if (!parseISO(date) || !rawReward || typeof rawReward !== "object") return rewards;
+      rewards[date] = {
+        text: String(rawReward.text || "").trim(),
+        threshold: clamp(Math.round(Number(rawReward.threshold) || 80), 0, 100),
+        claimed: Boolean(rawReward.claimed),
+        updatedAt: rawReward.updatedAt || ""
+      };
+      return rewards;
+    }, {});
+  }
+
   const CONTACT_COLORS = [
     { color: "#d7e77c", text: "#173f36" },
     { color: "#a7d6cd", text: "#173f36" },
@@ -247,7 +284,8 @@
       ...task,
       project,
       topic,
-      growthTrack: inferGrowthTrack({ ...task, project, topic })
+      growthTrack: inferGrowthTrack({ ...task, project, topic }),
+      priority: normalizeTaskPriority(task.priority)
     };
   }
 
@@ -597,7 +635,7 @@
           due: iso(0),
           time: "09:00",
           duration: 20,
-          priority: "high",
+          priority: "p0",
           questionId: "question-learning-system",
           done: true
         },
@@ -612,7 +650,7 @@
           due: iso(0),
           time: "20:00",
           duration: 45,
-          priority: "medium",
+          priority: "p1",
           questionId: "question-user-insight",
           done: false
         },
@@ -627,7 +665,7 @@
           due: iso(1),
           time: "14:00",
           duration: 60,
-          priority: "high",
+          priority: "p0",
           questionId: "question-user-insight",
           done: false
         },
@@ -642,7 +680,7 @@
           due: iso(1),
           time: "18:30",
           duration: 30,
-          priority: "medium",
+          priority: "p1",
           done: false
         },
         {
@@ -656,7 +694,7 @@
           due: iso(2),
           time: "11:00",
           duration: 20,
-          priority: "medium",
+          priority: "p1",
           done: false
         },
         {
@@ -670,7 +708,7 @@
           due: iso(-1),
           time: "",
           duration: 15,
-          priority: "low",
+          priority: "p2",
           done: true
         }
       ].map((task) => normalizeTaskClassification(task)),
@@ -710,6 +748,14 @@
         }
       ],
       reviews: [],
+      rewards: {
+        [dateToISO(weekStart)]: {
+          text: "给自己一个完整的休息半天。",
+          threshold: 80,
+          claimed: false,
+          updatedAt: ""
+        }
+      },
       contacts: buildDemoContacts(),
       momentum: [2, 4, 3, 5, 2, 4, 6].map((value, index) => ({
         date: iso(index - 6),
@@ -758,7 +804,7 @@
     return {
       ...defaults,
       ...raw,
-      version: 13,
+      version: 14,
       links: {
         portfolio: raw.links?.portfolio || "",
         notion: raw.links?.notion || ""
@@ -767,6 +813,7 @@
       tasks,
       events: Array.isArray(raw.events) ? raw.events : [],
       reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
+      rewards: normalizeWeeklyRewards(raw.rewards ?? defaults.rewards),
       contacts,
       momentum: Array.isArray(raw.momentum) ? raw.momentum : defaults.momentum
     };
@@ -1223,6 +1270,7 @@
           duration: Number(task.duration) || 30,
           subtitle: `${task.duration || 30} 分钟 · ${taskTrackLabel(task)}`,
           editType: "task",
+          priority: task.priority,
           done: task.done
         });
       });
@@ -1240,6 +1288,8 @@
       });
     return items.sort((a, b) => {
       if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
+      const priorityCompare = taskPriorityMeta(a).rank - taskPriorityMeta(b).rank;
+      if (priorityCompare !== 0) return priorityCompare;
       return String(a.time || "99:99").localeCompare(String(b.time || "99:99"));
     });
   }
@@ -1266,6 +1316,8 @@
       .sort((a, b) => {
         const timeCompare = String(a.time || "99:99").localeCompare(String(b.time || "99:99"));
         if (timeCompare !== 0) return timeCompare;
+        const priorityCompare = taskPriorityMeta(a).rank - taskPriorityMeta(b).rank;
+        if (priorityCompare !== 0) return priorityCompare;
         if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
         return String(a.title || "").localeCompare(String(b.title || ""), "zh-CN");
       });
@@ -1317,8 +1369,42 @@
       completionRate,
       minutes,
       weeklyReview,
+      p0Tasks: tasks.filter((task) => normalizeTaskPriority(task.priority) === "p0"),
+      p0DoneTasks: tasks.filter((task) => normalizeTaskPriority(task.priority) === "p0" && task.done),
       days,
       hasData: Boolean(tasks.length || events.length || dayReviews.length || weeklyReview)
+    };
+  }
+
+  function weeklyRewardStatus(record) {
+    const reward = (state.rewards || {})[record.startISO] || null;
+    const threshold = clamp(Math.round(Number(reward?.threshold) || 80), 0, 100);
+    const text = String(reward?.text || "").trim();
+    const p0Total = record.p0Tasks.length;
+    const p0Done = record.p0DoneTasks.length;
+    const p0Complete = p0Total === 0 || p0Total === p0Done;
+    const rateComplete = record.tasks.length > 0 && record.completionRate >= threshold;
+    const unlocked = Boolean(text) && record.tasks.length > 0 && p0Complete && rateComplete;
+    const status = !text
+      ? "未设置"
+      : unlocked
+        ? "可兑现"
+        : record.tasks.length
+          ? "进行中"
+          : "待安排";
+    return {
+      reward,
+      text,
+      threshold,
+      p0Total,
+      p0Done,
+      completionRate: record.completionRate,
+      p0Complete,
+      rateComplete,
+      unlocked,
+      claimed: Boolean(reward?.claimed),
+      status,
+      statusLabel: reward?.claimed ? "已兑现" : status
     };
   }
 
@@ -1396,7 +1482,7 @@
         <button class="weekly-record-item is-task ${task.done ? "is-done" : "is-open"}" data-task-edit="${escapeHTML(task.id)}">
           <span class="weekly-record-item-icon"><svg><use href="#i-check"></use></svg></span>
           <span class="weekly-record-item-copy">
-            <strong>${escapeHTML(task.title)}</strong>
+            <strong>${taskPriorityBadge(task)}${escapeHTML(task.title)}</strong>
             <small>${escapeHTML(task.trackLabel)} · ${Number(task.duration) || 30} 分钟${task.retrospective ? " · 计划外" : ""}${task.note ? ` · ${escapeHTML(task.note)}` : ""}</small>
           </span>
           <span class="weekly-record-item-state">${task.done ? "已完成" : "未完成"}</span>
@@ -1466,6 +1552,36 @@
         </div>
       </section>
     ` : "";
+    const reward = weeklyRewardStatus(record);
+    const rewardCondition = `${reward.p0Total ? `P0 ${reward.p0Done} / ${reward.p0Total}` : "无 P0 · 不设强约束"} · 整体 ${record.completionRate}% / ${reward.threshold}%`;
+    const rewardProgress = clamp(Math.round(
+      (reward.p0Total ? (reward.p0Done / reward.p0Total) * 60 : 0)
+      + (reward.p0Complete ? 20 : 0)
+      + clamp((record.completionRate / Math.max(1, reward.threshold)) * 20, 0, 20)
+    ), 0, 100);
+    const rewardMarkup = `
+      <section class="weekly-record-reward ${reward.claimed ? "is-claimed" : ""} ${reward.unlocked && !reward.claimed ? "is-unlocked" : ""}" aria-label="本周奖励">
+        <header>
+          <div>
+            <span>WEEKLY REWARD</span>
+            <strong>本周奖励</strong>
+          </div>
+          <em>${escapeHTML(reward.statusLabel)}</em>
+        </header>
+        ${reward.text ? `<p>${escapeHTML(reward.text)}</p>` : `<p class="is-empty">还没设置这一周的奖励。</p>`}
+        <div class="weekly-record-reward-rule">
+          <span>解锁条件</span>
+          <strong>${escapeHTML(rewardCondition)}</strong>
+        </div>
+        <div class="weekly-record-reward-progress"><i style="--reward-progress:${rewardProgress}%"></i></div>
+        <div class="weekly-record-reward-actions">
+          <button class="weekly-record-reward-edit" data-week-reward-edit="${record.startISO}">设置奖励</button>
+          <button class="weekly-record-reward-claim" data-claim-week-reward="${record.startISO}" ${reward.unlocked ? "" : "disabled"}>
+            ${reward.claimed ? "取消兑现" : "已做到，兑现"}
+          </button>
+        </div>
+      </section>
+    `;
     return `
       <section class="weekly-record-hero">
         <div class="weekly-record-hero-copy">
@@ -1487,11 +1603,13 @@
       <div class="weekly-record-metrics">
         <div><span>完成率</span><strong>${record.tasks.length ? `${record.completionRate}%` : "--"}</strong></div>
         <div><span>已完成</span><strong>${record.doneTasks.length}<small> / ${record.tasks.length}</small></strong></div>
+        <div><span>P0</span><strong>${record.p0DoneTasks.length}<small> / ${record.p0Tasks.length}</small></strong></div>
         <div><span>未完成</span><strong>${record.openTasks.length}</strong></div>
         <div><span>已评分</span><strong>${record.dayReviews.length}<small> / 7 天</small></strong></div>
         <div><span>日均</span><strong>${record.average !== null ? record.average : "--"}</strong></div>
         <div><span>行动时长</span><strong>${(record.minutes / 60).toFixed(1)}<small> h</small></strong></div>
       </div>
+      ${rewardMarkup}
       ${weeklyReviewMarkup}
       <section class="weekly-record-week-strip" aria-label="这一周的七天">
         ${dayPills}
@@ -1541,6 +1659,10 @@
             <b>${record.tasks.length ? `${record.completionRate}%` : "--"}</b>
             <small>${record.doneTasks.length} / ${record.tasks.length} 完成</small>
           </span>
+          <span class="weekly-record-week-priority">
+            <b>P0 ${record.p0DoneTasks.length}/${record.p0Tasks.length}</b>
+            ${(state.rewards || {})[record.startISO]?.text ? "<em>有奖励</em>" : ""}
+          </span>
           <span class="weekly-record-week-bar"><i style="--week-rate:${record.completionRate}%"></i></span>
           <span class="weekly-record-week-foot">
             <small>${record.dayReviews.length ? `${record.dayReviews.length} 天评分${record.average !== null ? ` · 日均 ${record.average}` : ""}` : "暂无日评分"}</small>
@@ -1582,7 +1704,7 @@
     let due = dateToISO(today);
     let time = "";
     let duration = 45;
-    let priority = "medium";
+    let priority = "p1";
     let project = "growth";
     let topic = "reflection";
     let questionId = "";
@@ -1644,8 +1766,11 @@
         text = text.replace(minuteDuration[0], " ");
       }
     }
-    if (/重要|紧急|必须|高优|优先/.test(text)) priority = "high";
-    text = text.replace(/优先级高?|高优先级|重要|紧急|必须|高优|优先/gi, " ");
+    const priorityMatch = text.match(/(?:优先级\s*)?(P0|P1|P2|p0|p1|p2)/);
+    if (priorityMatch) priority = priorityMatch[1].toLowerCase();
+
+    if (/重要|紧急|必须|高优|优先/.test(text)) priority = "p0";
+    text = text.replace(/优先级\s*P[012]|P[012]|优先级高?|高优先级|重要|紧急|必须|高优|优先/gi, " ");
 
     if (/简历|面试|投递|岗位|求职|offer|招聘|作品集/i.test(text)) {
       project = "work";
@@ -1845,7 +1970,7 @@
                       <svg><use href="#i-check"></use></svg>
                     </button>
                     <button class="week-task-copy" data-task-edit="${escapeHTML(item.id)}">
-                      <strong>${escapeHTML(item.title)}</strong>
+                      <strong>${taskPriorityBadge(item)}${escapeHTML(item.title)}</strong>
                       <span>${escapeHTML(item.time || "全天")} · ${escapeHTML(item.subtitle)}</span>
                     </button>
                   </article>
@@ -1883,7 +2008,7 @@
       ? recordedTasks.slice(0, 5).map((task) => `
           <button class="week-log-item" data-task-edit="${escapeHTML(task.id)}">
             <span>${escapeHTML(recordDateLabel(task.due))}</span>
-            <strong>${escapeHTML(task.title)}</strong>
+            <strong>${taskPriorityBadge(task)}${escapeHTML(task.title)}</strong>
             <small>${task.retrospective ? "计划外" : "已完成"} · ${Number(task.duration) || 0} 分钟</small>
           </button>
         `).join("") + (recordedTasks.length > 5
@@ -1896,6 +2021,18 @@
     document.getElementById("week-record-weeks").textContent = `近 ${archiveSummaries.length} 周`;
     document.getElementById("week-record-rate").textContent = currentRecord.tasks.length ? currentRecord.completionRate : "--";
     document.getElementById("week-record-done").textContent = `${currentRecord.doneTasks.length} / ${currentRecord.tasks.length}`;
+    document.getElementById("week-record-p0").textContent = `${currentRecord.p0DoneTasks.length} / ${currentRecord.p0Tasks.length}`;
+    const currentReward = weeklyRewardStatus(currentRecord);
+    const rewardNode = document.getElementById("week-record-reward");
+    rewardNode.innerHTML = `
+      <div>
+        <span>奖励</span>
+        <strong>${currentReward.text ? escapeHTML(currentReward.text) : "设置每周奖励"}</strong>
+      </div>
+      <small>${escapeHTML(currentReward.statusLabel)} · ${escapeHTML(`P0 ${currentReward.p0Done}/${currentReward.p0Total} · 整体 ${currentReward.completionRate}%`)}</small>
+    `;
+    rewardNode.classList.toggle("is-unlocked", Boolean(currentReward.unlocked && !currentReward.claimed));
+    rewardNode.classList.toggle("is-claimed", Boolean(currentReward.claimed));
     document.getElementById("week-record-rated").textContent = `${currentRecord.dayReviews.length} / 7`;
     document.getElementById("week-record-average").textContent = currentRecord.average !== null ? currentRecord.average : "--";
     const sparkRecords = archiveSummaries.slice(0, 6).reverse();
@@ -2402,6 +2539,7 @@
       experiment: id ? "编辑作品实验" : "新建作品实验",
       dayReview: id ? "编辑今日复盘" : "记录今日复盘",
       weekReview: id ? "编辑每周复盘" : "记录每周复盘",
+      weeklyReward: id ? "编辑每周奖励" : "设置每周奖励",
       application: id ? "编辑机会" : "记录机会",
       contact: id ? "编辑 Connection" : "添加 Connection",
       lifePlan: "编辑长期主账本",
@@ -2413,6 +2551,7 @@
       event: "SCHEDULE / 日程",
       dayReview: "DAILY REVIEW / 今日评分",
       weekReview: "WEEKLY RECORD / 每周复盘",
+      weeklyReward: "WEEKLY REWARD / 本周奖励",
       contact: "CONNECTION / 价值网络",
       lifePlan: "LIFE PORTFOLIO / 主账本",
       profile: "IDENTITY / 档案"
@@ -2616,6 +2755,34 @@
       `;
     }
 
+    if (type === "weeklyReward") {
+      const weekStart = data.date || dateToISO(mondayOfWeek(new Date()));
+      const saved = (state.rewards || {})[weekStart] || {};
+      const threshold = clamp(Math.round(Number(saved.threshold) || 80), 0, 100);
+      return `
+        <div class="form-grid">
+          <input type="hidden" name="date" value="${escapeHTML(weekStart)}">
+          <div class="review-week-context is-full">
+            <span>WEEK / 解锁条件</span>
+            <strong>P0 全部完成，且整体完成率不低于所选比例</strong>
+          </div>
+          ${formField("这一周完成后，我要给自己什么", "text", "textarea", saved.text || "", {
+            full: true,
+            required: true,
+            placeholder: "例如：完整的休息半天、看一部喜欢的电影、一次不受打扰的阅读时间。"
+          })}
+          ${formField("整体完成率门槛", "threshold", "number", threshold, {
+            min: 0,
+            max: 100,
+            step: 5,
+            required: true,
+            hint: "建议保持 80%。P0 必须全部完成，才能解锁奖励。"
+          })}
+        </div>
+        ${actions}
+      `;
+    }
+
     if (type === "task") {
       const selectedDomain = PROJECT_META[data.project]
         ? data.project
@@ -2636,12 +2803,11 @@
           <input id="field-topic" name="topic" type="hidden" value="${escapeHTML(selectedTopic)}">
           ${formField("日期与时间", "schedule", "datetime-local", scheduleValue, { required: true, hint: "00:00 表示全天" })}
           ${formField("预计分钟", "duration", "number", data.duration || 30, { min: 5, max: 480, step: 5, required: true })}
-          ${formField("优先级", "priority", "select", data.priority || "medium", {
-            items: [
-              { value: "high", label: "高 · 今天必须推进" },
-              { value: "medium", label: "中 · 稳定推进" },
-              { value: "low", label: "低 · 有余力再做" }
-            ]
+          ${formField("优先级", "priority", "select", normalizeTaskPriority(data.priority), {
+            items: Object.values(TASK_PRIORITIES).map((item) => ({
+              value: item.key,
+              label: `${item.label} · ${item.title}`
+            }))
           })}
         </div>
         ${actions}
@@ -2837,7 +3003,7 @@
         due: scheduleDate || dateToISO(new Date()),
         time: scheduleTime && scheduleTime !== "00:00" ? scheduleTime.slice(0, 5) : "",
         duration: Number(values.duration) || 30,
-        priority: values.priority,
+        priority: normalizeTaskPriority(values.priority),
         done: task?.done || false
       });
       if (task) Object.assign(task, nextTask);
@@ -2858,7 +3024,7 @@
         due: values.due,
         time: values.time || "",
         duration: Math.max(1, Number(values.duration) || 20),
-        priority: "medium",
+        priority: "p1",
         done: true,
         retrospective: true,
         completedAt: new Date().toISOString(),
@@ -2867,6 +3033,24 @@
       state.tasks.push(nextTask);
       adjustMomentumForDate(values.due, 1);
       saveState("已记下这次完成");
+    }
+
+    if (type === "weeklyReward") {
+      const date = values.date;
+      const text = String(values.text || "").trim();
+      if (!text) {
+        showToast("请先写下奖励内容");
+        return;
+      }
+      state.rewards = normalizeWeeklyRewards(state.rewards || {});
+      const existing = state.rewards[date] || {};
+      state.rewards[date] = {
+        text,
+        threshold: clamp(Math.round(Number(values.threshold) || 80), 0, 100),
+        claimed: Boolean(existing.claimed),
+        updatedAt: new Date().toISOString()
+      };
+      saveState("本周奖励已更新");
     }
 
     if (type === "lifePlan") {
@@ -3073,6 +3257,17 @@
     renderAll();
   }
 
+  function quickAddTask(value) {
+    const parsed = parseWeekQuickInput(value);
+    if (!parsed || !parsed.title) {
+      showToast("请先输入要完成的事项");
+      return;
+    }
+    state.tasks.push(normalizeTaskClassification({ id: uniqueId("task"), ...parsed }));
+    saveState("快速计划已加入");
+    renderAll();
+  }
+
   function deleteTask(id) {
     const task = state.tasks.find((item) => item.id === id);
     if (!task || !window.confirm(`删除行动「${task.title}」？`)) return;
@@ -3172,6 +3367,37 @@
       const date = weeklyRecordEdit.dataset.weekRecordEdit;
       const review = reviewFor("week", date);
       openEntityForm("weekReview", review?.id || null, { ...(review || {}), type: "week", date });
+      return;
+    }
+
+    const weeklyRewardEdit = event.target.closest("[data-week-reward-edit]");
+    if (weeklyRewardEdit) {
+      event.preventDefault();
+      openEntityForm("weeklyReward", null, { date: weeklyRewardEdit.dataset.weekRewardEdit });
+      return;
+    }
+
+    const weeklyRewardClaim = event.target.closest("[data-claim-week-reward]");
+    if (weeklyRewardClaim) {
+      event.preventDefault();
+      const date = weeklyRewardClaim.dataset.claimWeekReward;
+      const record = weekRecordFor(date);
+      const status = weeklyRewardStatus(record);
+      if (!status.unlocked) {
+        showToast("奖励还没有解锁");
+        return;
+      }
+      state.rewards = normalizeWeeklyRewards(state.rewards || {});
+      const current = state.rewards[date] || {};
+      state.rewards[date] = {
+        ...current,
+        text: status.text,
+        threshold: status.threshold,
+        claimed: !status.claimed,
+        updatedAt: new Date().toISOString()
+      };
+      saveState(status.claimed ? "已恢复为未兑现" : "奖励已兑现");
+      renderAll();
       return;
     }
 
@@ -3481,6 +3707,13 @@
       }
       saveState("已重新安排到本周新日期");
       renderAll();
+    });
+
+    document.getElementById("week-quick-add-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.getElementById("week-quick-add-input");
+      quickAddTask(input.value);
+      input.value = "";
     });
 
     document.getElementById("search-trigger").addEventListener("click", openSearch);
