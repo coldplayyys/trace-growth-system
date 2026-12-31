@@ -19,12 +19,12 @@
 
   const TOPIC_META = {
     work: [
-      { value: "industry_research", label: "产业研究" },
+      { value: "industry_research", label: "行业研究" },
       { value: "product", label: "产品" },
-      { value: "job", label: "求职" },
+      { value: "job", label: "职业机会" },
       { value: "project", label: "项目" },
       { value: "collaboration", label: "沟通协作" },
-      { value: "career_review", label: "职业复盘" }
+      { value: "career_review", label: "工作复盘" }
     ],
     life: [
       { value: "health", label: "健康" },
@@ -48,7 +48,7 @@
   const GROWTH_TRACK_META = {
     health_life: { label: "健康生活", color: "#3f7060" },
     learning: { label: "阅读学习", color: "#416a7e" },
-    work: { label: "求职工作", color: "#a64c34" },
+    work: { label: "工作事业", color: "#a64c34" },
     output: { label: "作品输出", color: "#8a7048" },
     growth: { label: "成长积累", color: "#725a79" },
     social: { label: "社交关系", color: "#52766d" }
@@ -145,21 +145,21 @@
   ];
 
   const CONNECTION_LAYER_META = {
-    core: { label: "核心层", color: "#d7e77c", bg: "rgba(215, 231, 124, .24)", priority: 0 },
-    resource: { label: "资源层", color: "#df6545", bg: "rgba(223, 101, 69, .12)", priority: 1 },
-    potential: { label: "潜力层", color: "#7eaabd", bg: "rgba(126, 170, 189, .16)", priority: 2 },
-    periphery: { label: "边缘层", color: "#a89a8e", bg: "rgba(168, 154, 142, .16)", priority: 3 }
+    family: { label: "亲友层", color: "#d7e77c", bg: "rgba(215, 231, 124, .24)", priority: 0 },
+    keyPartner: { label: "重要伙伴", color: "#df6545", bg: "rgba(223, 101, 69, .12)", priority: 1 },
+    friends: { label: "朋友", color: "#7eaabd", bg: "rgba(126, 170, 189, .16)", priority: 2 },
+    acquaintances: { label: "认识的人", color: "#a89a8e", bg: "rgba(168, 154, 142, .16)", priority: 3 }
   };
 
   const RELATION_CATEGORY_PRIORITY = {
     family: 0,
-    partner: 0,
-    friend: 1,
-    classmate: 1,
+    partner: 1,
     business: 1,
-    community: 1,
     mentor: 1,
-    career: 2
+    career: 1,
+    friend: 2,
+    classmate: 2,
+    community: 2
   };
 
   const MBTI_TYPES = [
@@ -180,7 +180,7 @@
 
   const EVENT_TYPES = {
     event: "日程",
-    career: "求职节点",
+    career: "重要节点",
     people: "见面 / 联系",
     focus: "专注时段"
   };
@@ -253,10 +253,11 @@
 
   function inferConnectionLayer(contact) {
     if (CONNECTION_LAYER_META[contact.connectionLayer]) return contact.connectionLayer;
-    if (contact.core || ["family", "partner"].includes(contact.category)) return "core";
-    if (["business", "career", "mentor"].includes(contact.category)) return "resource";
-    if (["friend", "classmate", "community"].includes(contact.category)) return "potential";
-    return "periphery";
+    if (contact.category === "family") return "family";
+    if (["partner", "business", "career", "mentor"].includes(contact.category)) return "keyPartner";
+    if (["friend", "classmate", "community"].includes(contact.category)) return "friends";
+    if (contact.core) return "keyPartner";
+    return "acquaintances";
   }
 
   function normalizeConnectionContact(contact) {
@@ -264,7 +265,7 @@
     return {
       ...contact,
       connectionLayer,
-      core: connectionLayer === "core" || Boolean(contact.core),
+      core: connectionLayer === "keyPartner" || Boolean(contact.core),
       mbti: contact.mbti || "未知",
       needs: contact.needs || "",
       iCanOffer: contact.iCanOffer || "",
@@ -275,15 +276,15 @@
   }
 
   function connectionPriority(contact) {
-    return RELATION_CATEGORY_PRIORITY[contact.category] ?? 2;
+    return RELATION_CATEGORY_PRIORITY[contact.category] ?? 3;
   }
 
   function compareConnections(a, b) {
-    const categoryPriority = connectionPriority(a) - connectionPriority(b);
-    if (categoryPriority !== 0) return categoryPriority;
     const layerPriority = (CONNECTION_LAYER_META[inferConnectionLayer(a)]?.priority ?? 9)
       - (CONNECTION_LAYER_META[inferConnectionLayer(b)]?.priority ?? 9);
     if (layerPriority !== 0) return layerPriority;
+    const categoryPriority = connectionPriority(a) - connectionPriority(b);
+    if (categoryPriority !== 0) return categoryPriority;
     return String(a.nextFollowUp || "9999").localeCompare(String(b.nextFollowUp || "9999"));
   }
 
@@ -321,6 +322,10 @@
       const [name, relationship, company, role, category, city, tags, note, core] = seed;
       return normalizeConnectionContact({
         id: "demo-contact-" + String(index + 1).padStart(2, "0"),
+        connectionLayer: category === "family" ? "family"
+          : ["partner", "business", "career", "mentor"].includes(category) ? "keyPartner"
+          : ["friend", "classmate", "community"].includes(category) ? "friends"
+          : "acquaintances",
         name,
         company,
         role,
@@ -512,7 +517,7 @@
     const name = "林知远";
 
     return {
-      version: 12,
+      version: 13,
       links: {
         portfolio: "",
         notion: ""
@@ -520,35 +525,35 @@
       profile: {
         name,
         englishName: "Alex Lin",
-        role: "产品学习者 · 研究型创作者",
-        location: "上海 · 示例",
+        role: "成长实践者",
+        location: "示例城市",
         stage: "持续实践中",
-        becoming: "从用户研究走向产品实践",
+        becoming: "让重要的事持续发生",
         focus: "用微小行动积累可持续的成长。",
         motto: "先理解真实问题，再设计下一步。",
         quote: "比起一次做很多，更重要的是让下一步足够清楚。",
         weeklyFocus: "把重要的事\n变成下一步。",
         weeklyTarget: 10,
         startDate: iso(-45),
-        tags: ["示例档案", "产品思维", "用户研究", "持续成长"],
-        education: "示例大学",
-        educationDetail: "管理学 · 硕士",
-        researchFocus: "用户行为与产品体验",
-        narrative: "这是一份开源演示档案，可在个人档案中替换为自己的信息。",
+        tags: ["示例档案", "行动复盘", "长期成长", "通用方法"],
+        education: "教育 / 训练背景",
+        educationDetail: "专业方向待补充",
+        researchFocus: "关注真实问题与持续改进",
+        narrative: "一份可替换的通用档案示例。",
         cityPlan: {
           horizon: "未来一年",
           lifeBase: "示例城市",
           workCities: "远程 / 本地",
           statement: "根据机会与生活需要选择城市。"
         },
-        skills: ["访谈与用户研究", "需求分析", "信息架构", "原型设计"],
-        interests: ["阅读", "写作", "产品观察", "户外活动"],
+        skills: ["目标拆解", "沟通协作", "复盘总结", "工具使用"],
+        interests: ["阅读", "运动", "观察记录", "兴趣实践"],
         career: {
-          entry: "用户研究",
-          entryDesc: "通过访谈、观察与数据理解真实问题。",
-          destination: "产品经理",
-          destinationDesc: "把研究洞察转译为产品结构、优先级与业务结果。",
-          capabilities: ["用户洞察", "问题定义", "数据分析", "产品设计", "协作推进"]
+          entry: "当前能力",
+          entryDesc: "从已有经验出发。",
+          destination: "下一阶段",
+          destinationDesc: "形成更稳定的专业价值。",
+          capabilities: ["问题定义", "协作沟通", "复盘改进", "专业判断", "持续学习"]
         },
         growthPhilosophy: {
           title: "微积分式成长",
@@ -558,25 +563,25 @@
         lifePortfolio: defaultLifePortfolio(),
         evidence: [
           {
-            type: "用户研究",
-            title: "用户访谈与问题定义",
-            role: "访谈设计 · 问题归纳",
-            summary: "把分散的用户表述整理为可以验证的问题与机会。",
-            metrics: [{ value: "6", label: "访谈记录" }, { value: "3", label: "问题主题" }]
+            type: "项目经历",
+            title: "一次完整协作",
+            role: "参与 · 推进",
+            summary: "把一个目标拆成可执行步骤并交付结果。",
+            metrics: [{ value: "6", label: "关键行动" }, { value: "3", label: "阶段成果" }]
           },
           {
-            type: "内容输出",
-            title: "主题阅读与写作实验",
-            role: "阅读整理 · 内容表达",
-            summary: "用稳定输出的方式检验自己是否真正理解了所学内容。",
+            type: "学习沉淀",
+            title: "课程与复盘记录",
+            role: "输入 · 输出",
+            summary: "用稳定复盘检验理解，并形成可复用方法。",
             metrics: [{ value: "4", label: "主题笔记" }, { value: "2", label: "公开分享" }]
           },
           {
-            type: "产品原型",
-            title: "个人成长系统",
-            role: "信息架构 · 交互实现",
-            summary: "把行动、阅读、复盘与关系资料放进一套可持续使用的个人系统中。",
-            metrics: [{ value: "3", label: "核心域" }, { value: "6", label: "功能模块" }]
+            type: "关系经营",
+            title: "重要关系维护",
+            role: "联系 · 支持",
+            summary: "让关键关系保持联系并互相支持。",
+            metrics: [{ value: "5", label: "重要关系" }, { value: "8", label: "互动记录" }]
           }
         ]
       },
@@ -753,7 +758,7 @@
     return {
       ...defaults,
       ...raw,
-      version: 12,
+      version: 13,
       links: {
         portfolio: raw.links?.portfolio || "",
         notion: raw.links?.notion || ""
@@ -1912,9 +1917,9 @@
   }
 
   function renderConnectionNetwork(contacts) {
-    const limits = { core: 8, resource: 9, potential: 10, periphery: 8 };
-    const radii = { core: 105, resource: 170, potential: 235, periphery: 292 };
-    const offsets = { core: -Math.PI / 2, resource: -Math.PI / 2 + 0.34, potential: -Math.PI / 2 + 0.68, periphery: -Math.PI / 2 + 1.02 };
+    const limits = { family: 8, keyPartner: 9, friends: 10, acquaintances: 8 };
+    const radii = { family: 105, keyPartner: 170, friends: 235, acquaintances: 292 };
+    const offsets = { family: -Math.PI / 2, keyPartner: -Math.PI / 2 + 0.34, friends: -Math.PI / 2 + 0.68, acquaintances: -Math.PI / 2 + 1.02 };
     const centerX = 450;
     const centerY = 292;
     const nodes = [];
@@ -2120,19 +2125,42 @@
     setText("profile-location-large", profile.location);
     setText("profile-stage-large", profile.stage);
     setText("profile-becoming-large", profile.becoming);
-    setText("profile-focus-large", profile.focus);
     setText("profile-motto-large", `“${profile.motto}”`);
-    setText("profile-education", profile.education);
-    setText("profile-education-detail", profile.educationDetail);
-    setText("profile-research-focus", profile.researchFocus);
-    setText("profile-narrative", profile.narrative);
     setText("growth-philosophy-title", profile.growthPhilosophy?.title);
     setText("growth-philosophy-statement", profile.growthPhilosophy?.statement);
     setText("growth-equation", profile.growthPhilosophy?.equation);
     document.getElementById("profile-avatar-large").textContent = avatar;
-    document.getElementById("profile-tags").innerHTML = (state.profile.tags || []).map((tag) => `<span>${escapeHTML(tag)}</span>`).join("");
-    document.getElementById("profile-skills").innerHTML = (profile.skills || []).map((skill) => `<span>${escapeHTML(skill)}</span>`).join("");
-    document.getElementById("profile-interests").innerHTML = (profile.interests || []).map((interest) => `<span>${escapeHTML(interest)}</span>`).join("");
+    const signalItems = [
+      { icon: "#i-profile", label: "身份", value: profile.role || "待补充" },
+      { icon: "#i-target", label: "阶段", value: profile.stage || "进行中" },
+      { icon: "#i-map-pin", label: "坐标", value: profile.location || "不限" },
+      { icon: "#i-bookmark", label: "正在成为", value: profile.becoming || "持续推进" },
+      { icon: "#i-book", label: "教育 / 训练", value: profile.educationDetail ? `${profile.education} · ${profile.educationDetail}` : profile.education || "待补充" },
+      { icon: "#i-spark", label: "关注", value: profile.researchFocus || "待补充" },
+      { icon: "#i-people", label: "关系网络", value: `${state.contacts.length} 人` },
+      { icon: "#i-flame", label: "完成行动", value: `${state.tasks.filter((task) => task.done).length} 项` }
+    ];
+    document.getElementById("profile-signal-grid").innerHTML = signalItems.map((item) => `
+      <div class="profile-signal-card" tabindex="0" title="${escapeHTML(item.value)}">
+        <span class="profile-signal-icon"><svg><use href="${item.icon}"></use></svg></span>
+        <span>${escapeHTML(item.label)}</span>
+        <strong>${escapeHTML(item.value)}</strong>
+      </div>
+    `).join("") + `
+      <div class="profile-signal-card profile-signal-tags" tabindex="0">
+        <span class="profile-signal-icon"><svg><use href="#i-trend"></use></svg></span>
+        <span>能力与兴趣</span>
+        <div>
+          ${(profile.skills || []).slice(0, 4).map((skill) => `<b>${escapeHTML(skill)}</b>`).join("")}
+          ${(profile.interests || []).slice(0, 3).map((interest) => `<b>${escapeHTML(interest)}</b>`).join("")}
+        </div>
+      </div>
+      <div class="profile-signal-card profile-signal-note" tabindex="0" title="${escapeHTML(profile.narrative || "")}">
+        <span class="profile-signal-icon"><svg><use href="#i-link"></use></svg></span>
+        <span>一句话背景</span>
+        <strong>${escapeHTML(profile.narrative || "待补充")}</strong>
+      </div>
+    `;
     const lifePortfolio = normalizeLifePortfolio(profile.lifePortfolio);
     setText("life-north-star-horizon", lifePortfolio.horizon);
     setText("life-north-star", lifePortfolio.northStar);
@@ -2724,7 +2752,7 @@
             full: true,
             placeholder: "例如：行业经验、商业资源、专业判断、合作机会"
           })}
-          ${formField("标签", "tags", "text", (data.tags || []).join("、"), { full: true, placeholder: "用顿号分隔，例如：产品、求职、导师" })}
+          ${formField("标签", "tags", "text", (data.tags || []).join("、"), { full: true, placeholder: "用顿号分隔，例如：同事、客户、家长" })}
           ${formField("Connection 备注", "note", "textarea", data.note || "", { full: true, placeholder: "记录信任基础、相处方式、边界和其他重要信息" })}
         </div>
         ${actions}
@@ -2963,7 +2991,7 @@
         tags: tagList(values.tags),
         lastContact: values.lastContact,
         nextFollowUp: values.nextFollowUp,
-        core: values.connectionLayer === "core",
+        core: values.connectionLayer === "keyPartner",
         note: values.note.trim(),
         color: item?.color ?? state.contacts.length % CONTACT_COLORS.length
       };
