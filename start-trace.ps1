@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$port = 8792
-$taskName = "Trace Local Server"
+$port = 8793
+$taskName = "Trace Public Server"
 
 Set-Location $root
 $task = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue

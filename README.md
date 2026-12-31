@@ -55,10 +55,10 @@ python server.py --open
 也可以指定端口：
 
 ```bash
-python server.py --host 127.0.0.1 --port 8792
+python server.py --host 127.0.0.1 --port 8793
 ```
 
-默认访问地址：<http://127.0.0.1:8792/>
+默认访问地址：<http://127.0.0.1:8793/>
 
 ### 手机访问
 

@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$taskName = "Trace Local Server"
+$taskName = "Trace Public Server"
 $watchdog = Join-Path $root "trace-watchdog.ps1"
 
 $action = New-ScheduledTaskAction `
@@ -27,7 +27,7 @@ Register-ScheduledTask `
     -Trigger $trigger `
     -Principal $principal `
     -Settings $settings `
-    -Description "Keep the local Trace server available on port 8792." `
+    -Description "Keep the local Trace public server available on port 8793." `
     -Force | Out-Null
 
 Start-ScheduledTask -TaskName $taskName

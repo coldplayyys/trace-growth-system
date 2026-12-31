@@ -1,6 +1,6 @@
 $ErrorActionPreference = "SilentlyContinue"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$port = 8792
+$port = 8793
 
 Set-Location $root
 

@@ -141,7 +141,7 @@ class TraceHandler(SimpleHTTPRequestHandler):
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Trace local-first growth workspace")
     parser.add_argument("--host", default="0.0.0.0")
-    parser.add_argument("--port", type=int, default=int(os.environ.get("TRACE_PORT", "8792")))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("TRACE_PORT", "8793")))
     parser.add_argument("--open", action="store_true", help="Open the local URL after startup")
     return parser.parse_args()
 
